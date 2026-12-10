@@ -303,7 +303,13 @@ export default function Services() {
 
                       <span className="absolute top-3 right-3 bg-emerald-500/20 backdrop-blur-md border border-emerald-500/40 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        service.status === 'Online Now' ? t('servicesAlt.onlineNow') : service.status === 'Fast Response' ? t('servicesAlt.fastResponse') : service.status === 'Available' ? t('servicesAlt.available') : service.status
+                        {service.status === 'Online Now'
+                          ? t('servicesAlt.onlineNow')
+                          : service.status === 'Fast Response'
+                            ? t('servicesAlt.fastResponse')
+                            : service.status === 'Available'
+                              ? t('servicesAlt.available')
+                              : service.status}
                       </span>
                     </div>
 
@@ -432,7 +438,7 @@ export default function Services() {
                       disabled={isLoading}
                       value={formData.note}
                       onChange={(e) => setFormData({ ...formData, note: e.target.value })}
-                      placeholder="{t('servicesAlt.projectScopePlaceholder')}" 
+                      placeholder={t('servicesAlt.projectScopePlaceholder')} 
                       className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition-colors disabled:opacity-50"
                     />
                   </div>

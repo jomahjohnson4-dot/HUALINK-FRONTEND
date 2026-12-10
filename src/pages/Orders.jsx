@@ -7,7 +7,6 @@ import DeliveryMap from '../components/DeliveryMap';
 import OrderStatusTimeline from '../components/OrderStatusTimeline';
 import {
   STATUS_STEP,
-  placeLabelKey,
   resolveRouteForOrder,
   stageLabelKey,
   statusTone,
@@ -136,12 +135,6 @@ export const Orders = () => {
     loadOrders();
   };
 
-  /** The localized name of a place (hub/stop/region). */
-  const placeLabel = (value) => {
-    const placeKey = placeLabelKey(value);
-    return placeKey ? t(placeKey) : value;
-  };
-
   /** Localizes a status label. */
   const getStatusLabel = (status) => {
     const key = stageLabelKey(String(status || '').toUpperCase());
@@ -248,7 +241,7 @@ export const Orders = () => {
                           item.status
                         )}`}
                       >
-                        {stageLabelFor(item.status)}
+                        {getStatusLabel(item.status)}
                       </span>
                     </div>
 

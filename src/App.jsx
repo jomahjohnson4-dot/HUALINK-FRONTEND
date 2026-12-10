@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate, Link } from 'react-router-dom';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -13,7 +13,6 @@ import MobileBottomNav from './components/MobileBottomNav';
 import Landing from './pages/Landing';
 import Products from './pages/Products';
 import Marketplace from './pages/Marketplace';
-import ProductDetail from './pages/ProductDetail';
 import Orders from './pages/Orders';
 import OrderTracking from './pages/OrderTracking';
 import MapPreview from './pages/__MapPreview';
@@ -23,7 +22,6 @@ import Login from './pages/Login';
 import AdminLogin from './pages/AdminLogin';
 import ForgotPassword from './pages/ForgotPassword';
 import Outlets from './pages/Outlets';
-import Services from './pages/Services';
 import Explore from './pages/Explore';
 import TopRankingPage from './pages/TopRankingPage';
 import ShopsPage from './pages/ShopsPage';
@@ -203,7 +201,6 @@ const AppLayout = ({ user }) => {
           
           {/* Network & Service Routes */}
           <Route path="/outlets" element={<Outlets />} />
-          <Route path="/services" element={<Services />} />
           <Route path="/explore" element={<Explore />} />
           
           {/* Public Live Support Chat Route */}
@@ -337,7 +334,9 @@ const AppLayout = ({ user }) => {
       <Footer />
 
       {/* Mobile Navigation Bar */}
-      <MobileBottomNav activeTab={getActiveTab()} setActiveTab={handleTabChange} />
+      {!isAuthSurface && (
+        <MobileBottomNav activeTab={getActiveTab()} setActiveTab={handleTabChange} />
+      )}
     </div>
   );
 };

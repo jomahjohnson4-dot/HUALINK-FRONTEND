@@ -540,11 +540,11 @@ export default function Explore() {
 
             {/* Category Filter */}
             <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-4 shadow-lg">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-4 px-2">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-3 px-2">
                 <Filter size={14} className="text-red-500" />
                 <span>{t('explore.filterSections')}</span>
               </div>
-              <div className="space-y-1">
+              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-col lg:space-y-1 lg:overflow-visible lg:pb-0">
                 {EXPLORE_CATEGORIES.map((cat) => {
                   const Icon = cat.icon;
                   const isActive = activeCategory === cat.id;
@@ -552,16 +552,14 @@ export default function Explore() {
                     <button
                       key={cat.id}
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      className={`shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap lg:w-full lg:justify-between lg:whitespace-normal ${
                         isActive
                           ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
                           : 'text-gray-300 hover:bg-gray-700/60 hover:text-white'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 truncate">
-                        <Icon size={16} className="shrink-0" />
-                        <span className="truncate">{t(cat.nameKey)}</span>
-                      </div>
+                      <Icon size={16} className="shrink-0" />
+                      <span className="lg:flex-1 lg:text-left lg:truncate">{t(cat.nameKey)}</span>
                     </button>
                   );
                 })}

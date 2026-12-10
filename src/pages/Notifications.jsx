@@ -242,7 +242,7 @@ export default function Notifications() {
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
-      <div className="max-w-5xl mx-auto px-6 py-10 space-y-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
         {/* Header */}
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>

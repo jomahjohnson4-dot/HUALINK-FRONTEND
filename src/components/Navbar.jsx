@@ -11,7 +11,6 @@ import {
   LayoutDashboard,
   ShieldAlert,
   PackageCheck,
-  Menu,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage, LANGUAGES } from '../hooks/useLanguage';
@@ -102,13 +101,15 @@ export default function Navbar({ user: userProp }) {
     <>
       {/* ================= 1. ALIBABA-STYLE HEADER ROW ================= */}
       <header className="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm font-sans">
-        <div className="max-w-7xl mx-auto px-6 py-4 w-full flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 w-full flex items-center justify-between gap-3">
           {/* LEFT SIDE: Logo + Category Sub-links */}
-          <div className="flex items-center gap-6 shrink-0">
-            <Logo />
+          <div className="flex items-center gap-3 lg:gap-6 min-w-0">
+            <div className="shrink-0">
+              <Logo />
+            </div>
 
-            {/* Category Sub-links Row */}
-            <div className="flex items-center gap-2 text-xs font-medium text-gray-700">
+            {/* Category Sub-links Row (desktop / large tablet only) */}
+            <div className="hidden lg:flex items-center gap-2 text-xs font-medium text-gray-700">
               {SUB_LINKS.map((link) => {
                 const Icon = link.icon;
 
@@ -169,9 +170,9 @@ export default function Navbar({ user: userProp }) {
           </div>
 
           {/* RIGHT SIDE: Utility Controls */}
-          <div className="flex items-center gap-5 text-sm font-medium text-gray-700 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 lg:gap-5 text-sm font-medium text-gray-700 shrink-0">
             {/* Deliver to: 🇹🇿 TZ */}
-            <div className="flex items-center gap-1.5 px-4 py-1.5 border border-gray-200 bg-gray-50 rounded-full text-xs font-semibold cursor-pointer hover:bg-gray-100 transition-colors group">
+            <div className="hidden sm:flex items-center gap-1.5 px-3 lg:px-4 py-1.5 border border-gray-200 bg-gray-50 rounded-full text-xs font-semibold cursor-pointer hover:bg-gray-100 transition-colors group">
               <span className="font-bold text-gray-900">
                 {t('common.deliverTo')}
               </span>
@@ -184,11 +185,11 @@ export default function Navbar({ user: userProp }) {
                 onClick={() => {
                   setIsLangMenuOpen((o) => !o);
                 }}
-                className="flex items-center gap-1.5 px-4 py-1.5 border border-gray-200 bg-gray-50 rounded-full text-xs font-semibold cursor-pointer hover:bg-gray-100 transition-colors focus:outline-none"
+                className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 border border-gray-200 bg-gray-50 rounded-full text-xs font-semibold cursor-pointer hover:bg-gray-100 transition-colors focus:outline-none"
                 aria-label={t('common.languageSelector')}
               >
                 <Globe size={14} className="text-gray-500" />
-                <span className="font-bold text-gray-900">
+                <span className="hidden sm:inline font-bold text-gray-900">
                   {activeLang ? activeLang.label : 'EN'} / TZS
                 </span>
                 <ChevronDown size={12} className="text-gray-400" />
@@ -334,7 +335,7 @@ export default function Navbar({ user: userProp }) {
               <>
                 <Link
                   to="/login"
-                  className="flex items-center gap-1.5 px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-800 hover:bg-gray-100 hover:text-brand-red font-bold text-xs cursor-pointer transition-all"
+                  className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-800 hover:bg-gray-100 hover:text-brand-red font-bold text-xs cursor-pointer transition-all"
                 >
                   <User size={14} />
                   <span className="hidden sm:inline">{t('common.signIn')}</span>
@@ -342,7 +343,7 @@ export default function Navbar({ user: userProp }) {
 
                 <Link
                   to="/register"
-                  className="flex items-center gap-1.5 px-5 py-2 bg-[#E50914] hover:bg-[#C0040F] text-white font-bold text-xs rounded-full transition-all shadow-sm"
+                  className="flex items-center gap-1.5 px-3 sm:px-5 py-2 bg-[#E50914] hover:bg-[#C0040F] text-white font-bold text-xs rounded-full transition-all shadow-sm"
                 >
                   <UserPlus size={14} />
                   <span className="hidden sm:inline">{t('common.createAccount')}</span>

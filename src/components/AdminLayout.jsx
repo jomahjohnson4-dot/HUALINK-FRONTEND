@@ -18,7 +18,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const ADMIN_NAV_ITEMS = [
   { to: '/dashboard/admin', labelKey: 'admin.nav.overview', icon: LayoutDashboard },

@@ -440,7 +440,7 @@ export default function Checkout({ cartItems = [], user, onClearCart }) {
 
   return (
     <div className="bg-slate-50 min-h-screen py-10 font-sans text-slate-900">
-      <div className="max-w-7xl mx-auto px-6 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         
         {/* Header Navigation */}
         <div className="flex items-center justify-between">
