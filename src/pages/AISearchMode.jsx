@@ -272,11 +272,11 @@ export default function AISearchMode() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] font-sans text-gray-900 py-8 px-4 md:px-12">
+    <div className="min-h-screen bg-[#F5F5F5] font-sans text-gray-900 py-8 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-6xl mx-auto">
         {/* Header Banner */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <h1 className="text-3xl font-black text-gray-900 tracking-tight mb-2">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight mb-2">
             {t('aiMode.title')}
           </h1>
           <p className="text-xs font-bold text-gray-500">
@@ -287,7 +287,7 @@ export default function AISearchMode() {
 
         {/* Main Search Bar Card */}
         <div className="bg-white border-2 border-red-500/80 rounded-3xl p-5 shadow-lg mb-8 max-w-3xl mx-auto space-y-4">
-          <div className="flex items-center gap-3 bg-gray-50 rounded-2xl px-4 py-3 border border-gray-200 focus-within:border-red-500 transition-colors">
+          <div className="flex items-center gap-2 sm:gap-3 bg-gray-50 rounded-2xl px-3 sm:px-4 py-3 border border-gray-200 focus-within:border-red-500 transition-colors">
             <Search size={18} className="text-gray-400 shrink-0" />
             <input
               type="text"
@@ -295,13 +295,14 @@ export default function AISearchMode() {
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handlePerformAISearch(query)}
               placeholder={t('aiMode.searchPlaceholder')}
-              className="w-full bg-transparent text-xs font-bold text-gray-900 focus:outline-none"
+              className="flex-1 min-w-0 w-0 bg-transparent text-xs font-bold text-gray-900 focus:outline-none"
             />
             <button
               onClick={() => handlePerformAISearch(query)}
-              className="bg-[#E50914] text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow hover:bg-red-700 transition-colors cursor-pointer shrink-0"
+              className="bg-[#E50914] text-white font-extrabold text-xs px-3 sm:px-5 py-2.5 rounded-xl shadow hover:bg-red-700 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
             >
-              {isSearching ? t('aiMode.analyzing') : t('aiMode.aiSearch')}
+              <span className="hidden sm:inline">{isSearching ? t('aiMode.analyzing') : t('aiMode.aiSearch')}</span>
+              <span className="sm:hidden">{isSearching ? '...' : 'AI'}</span>
             </button>
           </div>
 

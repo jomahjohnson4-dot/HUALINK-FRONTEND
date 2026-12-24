@@ -32,11 +32,11 @@ export default function CartDrawer() {
         className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" 
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col justify-between">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-full max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col justify-between">
           
           {/* Header */}
-          <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+          <div className="p-4 sm:p-6 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag size={20} className="text-red-600" />
               <h2 className="text-lg font-black text-slate-900">{t('cart.title')}</h2>
@@ -54,7 +54,7 @@ export default function CartDrawer() {
           </div>
 
           {/* Cart Items List */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-4">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
             {cartItems.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-3">
                 <div className="p-4 rounded-2xl bg-slate-50 text-slate-400">

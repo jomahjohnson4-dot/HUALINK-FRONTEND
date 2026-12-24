@@ -35,8 +35,8 @@ export default function Logo({ className = '' }) {
         </div>
       </div>
 
-      {/* Right Typography */}
-      <div className="flex flex-col">
+      {/* Right Typography — hidden on narrow phones to keep headers uncluttered */}
+      <div className="hidden sm:flex flex-col">
         <div className="flex items-baseline gap-1">
           <span className="font-black italic text-xl tracking-wider">
             <span className="text-[#E50914]">HUA</span>

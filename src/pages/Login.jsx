@@ -7,9 +7,7 @@ import {
   Eye,
   ArrowRight,
   ShieldCheck,
-  AlertCircle,
   AlertTriangle,
-  X,
   Globe,
 } from 'lucide-react';
 import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
@@ -43,7 +41,19 @@ export default function Login({ onLoginSuccess }) {
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [fallbackBanner, setFallbackBanner] = useState(false);
+  const [googleButtonWidth, setGoogleButtonWidth] = useState(320);
   const { t, i18n } = useTranslation();
+
+  // Google's GSI button is 320px by default; clamp it to the viewport so it
+  // never overflows narrow phones.
+  useEffect(() => {
+    const updateWidth = () => {
+      setGoogleButtonWidth(Math.max(200, Math.min(320, window.innerWidth - 48)));
+    };
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, []);
 
   // Google OAuth must only render inside <GoogleOAuthProvider>. Rendering
   // <GoogleLogin> without the provider throws during render, which unmounts
@@ -317,22 +327,27 @@ export default function Login({ onLoginSuccess }) {
     <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 flex flex-col">
       {/* Minimal Auth Header */}
       <header className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 py-4 w-full flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 w-full flex items-center justify-between gap-3">
+          <div className="min-w-0 shrink-0">
             <Logo className="cursor-pointer" />
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Top-Right Language Pill Selector (Dropdown) */}
-            <div className="relative group">
+            <div className="relative">
               <button
+                type="button"
                 onClick={() => setIsLangOpen((o) => !o)}
                 aria-label={t('common.language')}
-                className="flex items-center gap-1.5 px-4 py-1.5 border border-gray-200 bg-gray-50 rounded-full text-xs font-semibold text-gray-900 hover:bg-gray-100 transition-all flex items-center gap-2 cursor-pointer"
+                aria-expanded={isLangOpen}
+                className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 border border-gray-200 bg-gray-50 rounded-full text-xs font-semibold text-gray-900 hover:bg-gray-100 transition-all cursor-pointer"
               >
-                <Globe size={14} className="text-gray-500" />
-                <span className="font-bold">
+                <Globe size={14} className="text-gray-500 shrink-0" />
+                <span className="hidden sm:inline font-bold">
                   {LANGUAGES.find((lang) => lang.code === i18n.language)?.label || 'English'}
+                </span>
+                <span className="sm:hidden font-bold uppercase">
+                  {i18n.language?.slice(0, 2) || 'EN'}
                 </span>
               </button>
 
@@ -341,8 +356,9 @@ export default function Login({ onLoginSuccess }) {
                   {LANGUAGES.map((lang) => (
                     <button
                       key={lang.code}
+                      type="button"
                       onClick={() => handleLanguageChange(lang.code)}
-                      className="w-full text-left px-3 py-2 text-xs font-semibold flex items-center gap-2 hover:bg-gray-50 transition-colors"
+                      className="w-full text-left px-3 py-2 text-xs font-semibold flex items-center gap-2 hover:bg-gray-50 transition-colors cursor-pointer"
                     >
                       <span>{lang.flag}</span>
                       <span
@@ -357,6 +373,13 @@ export default function Login({ onLoginSuccess }) {
                 </div>
               )}
             </div>
+
+            <Link
+              to="/register"
+              className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-800 hover:bg-gray-100 hover:text-[#E50914] font-bold text-xs cursor-pointer transition-all"
+            >
+              <span>{t('common.createAccount')}</span>
+            </Link>
           </div>
         </div>
       </header>
@@ -364,42 +387,42 @@ export default function Login({ onLoginSuccess }) {
       {/* Ken Burns zoom + fade-in animations for the hero image & badges */}
       <style>{`@keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.05); } } @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }`}</style>
 
-      {/* Split 2-Column Layout */}
-      <div className="min-h-[calc(100vh-80px)] w-full grid grid-cols-1 md:grid-cols-2 items-stretch">
-        {/* Left Column - Hero Image with Feature Badges */}
-        <div className="relative w-full h-full min-h-[550px] flex overflow-hidden">
+      {/* Split 2-Column Layout: form first on phones, hero + form on md+ */}
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 items-stretch">
+        {/* Hero Column - hidden on mobile so the form is immediately usable */}
+        <div className="hidden md:flex md:order-1 relative w-full min-h-[calc(100vh-76px)] overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200"
             alt={t('auth.heroAlt')}
-            className="w-full h-full object-cover rounded-none md:rounded-r-3xl"
+            className="w-full h-full object-cover md:rounded-r-3xl"
             style={{ animation: 'kenBurns 20s ease-in-out infinite alternate' }}
           />
 
           {/* Floating Feature Badges */}
-          <div className="absolute top-1/3 right-8 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full text-xs font-bold text-gray-900 shadow-xl border-l-4 border-[#E50914] animate-bounce">
+          <div className="absolute top-1/4 right-3 lg:right-8 bg-white/95 backdrop-blur-md px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-[10px] lg:text-xs font-bold text-gray-900 shadow-xl border-l-4 border-[#E50914] animate-bounce max-w-[calc(100%-1.5rem)] truncate">
             {t('auth.topSellingSuppliers')}
           </div>
-          <div className="absolute top-1/2 left-8 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full text-xs font-bold text-gray-900 shadow-xl border-l-4 border-[#E50914]">
+          <div className="absolute top-1/2 left-3 lg:left-8 bg-white/95 backdrop-blur-md px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-[10px] lg:text-xs font-bold text-gray-900 shadow-xl border-l-4 border-[#E50914] max-w-[calc(100%-1.5rem)] truncate">
             {t('auth.freeShipping')}
           </div>
-          <div className="absolute bottom-16 right-12 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full text-xs font-bold text-gray-900 shadow-xl border-l-4 border-[#E50914]">
+          <div className="absolute bottom-16 right-4 lg:right-12 bg-white/95 backdrop-blur-md px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-[10px] lg:text-xs font-bold text-gray-900 shadow-xl border-l-4 border-[#E50914] max-w-[calc(100%-2rem)] truncate">
             {t('auth.moneyBackGuarantee')}
           </div>
 
           {/* Disclaimer */}
-          <div className="absolute bottom-3 left-6 text-[10px] text-white/80">
+          <div className="absolute bottom-3 left-4 lg:left-6 text-[10px] text-white/80 max-w-[calc(100%-2rem)]">
             {t('auth.disclaimer')}
           </div>
         </div>
 
-        {/* Right Column - Welcome Back Form */}
-        <div className="flex flex-col h-full min-h-[550px] p-8 md:p-12">
+        {/* Form Column - Welcome Back */}
+        <div className="order-1 md:order-2 flex flex-col justify-center w-full max-w-lg mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-8 lg:px-12 md:min-h-[calc(100vh-76px)]">
           {/* Header */}
           <div className="mb-5">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1">
               {t('auth.welcomeBack')}
             </h2>
-            <p className="text-sm text-gray-500 mb-6">
+            <p className="text-sm text-gray-500">
               {t('auth.signInSubtitle')}
             </p>
           </div>
@@ -436,7 +459,7 @@ export default function Login({ onLoginSuccess }) {
                 onError={handleGoogleFailure}
                 theme="outline"
                 buttonsColor="white"
-                width="320"
+                width={googleButtonWidth}
                 text="signin_with"
                 size="large"
                 logo_alignment="center"
@@ -454,13 +477,13 @@ export default function Login({ onLoginSuccess }) {
           ) : null}
 
           {/* Auth Form */}
-          <form className="space-y-5" onSubmit={handleSubmit}>
+          <form className="space-y-4" onSubmit={handleSubmit}>
             {/* Email Field */}
             <div>
               <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
                 {t('auth.emailAddress')}
               </label>
-              <div className="relative mb-4">
+              <div className="relative">
                 <Mail className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
                 <input
                   type="email"
@@ -485,7 +508,7 @@ export default function Login({ onLoginSuccess }) {
                 {t('auth.forgot')}
               </Link>
             </div>
-            <div className="relative mb-6">
+            <div className="relative">
               <Lock className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
               <input
                 type={showPassword ? 'text' : 'password'}

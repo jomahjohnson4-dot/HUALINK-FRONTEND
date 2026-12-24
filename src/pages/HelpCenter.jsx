@@ -269,19 +269,19 @@ export default function HelpCenter() {
       
       {/* Dynamic Sub-header Navigation */}
       <div className="border-b border-slate-200 bg-white sticky top-[64px] sm:top-[76px] z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
           
-          <div className="flex items-center gap-6 min-w-0">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-red-600 text-white font-black flex items-center justify-center text-xs">
+          <div className="flex items-center gap-3 sm:gap-6 min-w-0 shrink-0">
+            <Link to="/" className="flex items-center gap-2 shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-red-600 text-white font-black flex items-center justify-center text-xs shrink-0">
                 HL
               </div>
               <span className="font-black tracking-tight text-slate-900 text-sm sm:text-base">
-                HUALINK <span className="text-red-600">{t('help.brandHelp')}</span>
+                HUALINK <span className="hidden sm:inline text-red-600">{t('help.brandHelp')}</span>
               </span>
             </Link>
 
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2">
               <span className="px-3 py-1 text-xs font-extrabold bg-slate-100 text-slate-700 rounded-full border border-slate-200">
                 {t('common.helpCenter')}
               </span>
@@ -289,7 +289,7 @@ export default function HelpCenter() {
           </div>
 
           {/* Search & Language Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3 flex-1 sm:flex-none min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 flex-1 sm:flex-none min-w-0 max-w-[190px] sm:max-w-none">
             <div className="relative flex-1 sm:flex-none sm:w-72 min-w-0">
               <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input 
@@ -304,10 +304,10 @@ export default function HelpCenter() {
             <button 
               onClick={() => i18n.changeLanguage(language === 'EN' ? 'sw' : 'en')}
               aria-label={t('common.languageSelector')}
-              className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="shrink-0 flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <Globe size={14} className="text-slate-500" />
-              <span>{language}</span>
+              <span className="hidden sm:inline">{language}</span>
             </button>
           </div>
 
@@ -316,10 +316,10 @@ export default function HelpCenter() {
 
       {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
           
           {/* ================= LEFT SIDEBAR ================= */}
-          <aside className="lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-xs lg:sticky lg:top-36">
+          <aside className="lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-xs lg:sticky lg:top-[140px]">
             
             <div className="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
               <h3 className="text-xs font-black tracking-widest text-slate-400 uppercase">
@@ -386,7 +386,7 @@ export default function HelpCenter() {
           </aside>
 
           {/* ================= RIGHT ARTICLE CONTENT ================= */}
-          <main className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-10 shadow-xs min-h-[550px]">
+          <main className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-10 shadow-xs lg:min-h-[550px] min-w-0">
             
             {/* Meta Header */}
             <div className="border-b border-slate-100 pb-6 mb-8 space-y-4">

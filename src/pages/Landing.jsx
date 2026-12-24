@@ -23,9 +23,9 @@ export default function Landing() {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-[#F5F5F5] min-h-screen font-sans text-slate-900 py-8 px-4 md:px-12 space-y-16">
+    <div className="bg-[#F5F5F5] min-h-screen font-sans text-slate-900 py-6 sm:py-8 px-4 sm:px-6 space-y-10 sm:space-y-16">
       {/* ================= 2. CENTERED FLOATING SEARCH HERO ================= */}
-      <SearchHero className="mt-10 mb-8" />
+      <SearchHero className="mt-4 sm:mt-10 mb-4 sm:mb-8" />
 
       {/* ================= 4. WELCOME SHOWCASE (Welcome bar, categories, showcase cards) ================= */}
       <WelcomeShowcase />
@@ -39,9 +39,9 @@ export default function Landing() {
       </div>
 
       {/* ================= 7. HOW IT WORKS ================= */}
-      <section className="py-20 bg-white my-6">
+      <section className="py-10 sm:py-20 bg-white my-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto space-y-3 mb-16">
+          <div className="text-center max-w-xl mx-auto space-y-3 mb-8 sm:mb-16">
             <span className="text-xs font-black uppercase tracking-widest text-brand-red">
               HOW IT WORKS
             </span>
@@ -53,13 +53,13 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 relative">
             {STEPS.map((key) => {
               const IconComponent = STEP_ICONS[key];
               return (
                 <div
                   key={key}
-                  className="bg-white rounded-3xl p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-red/30 transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-white rounded-3xl p-5 sm:p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-red/30 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">

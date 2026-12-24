@@ -41,11 +41,11 @@ export const AdminDashboard = () => {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-slate-900 text-white min-h-screen font-sans">
+    <div className="p-4 sm:p-6 space-y-6 bg-slate-900 text-white min-h-screen font-sans">
       {/* Top Header */}
       <header className="border-b border-slate-800 pb-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-orange-500 tracking-tight">Platform Control Center</h1>
+        <div className="min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold text-orange-500 tracking-tight">Platform Control Center</h1>
           <p className="text-slate-400 text-xs sm:text-sm mt-0.5">
             Product catalog, wholesale orders, live metrics &amp; system settings
           </p>
@@ -55,12 +55,12 @@ export const AdminDashboard = () => {
         </div>
 
         {/* Tab Switcher Navigation */}
-        <div className="flex flex-wrap gap-1.5 bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700/60">
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar w-full lg:w-auto bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700/60">
           {TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
               onClick={() => setActiveTab(id)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === id
                   ? 'bg-orange-500 text-slate-950 shadow-md shadow-orange-500/20'
                   : 'text-slate-400 hover:text-white hover:bg-slate-700/50'

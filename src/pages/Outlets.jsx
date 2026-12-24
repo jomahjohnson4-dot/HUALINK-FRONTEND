@@ -125,10 +125,10 @@ export default function Outlets() {
         </div>
 
         {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8">
           
           {/* Sidebar Controls */}
-          <div className="lg:col-span-1 space-y-6">
+          <div className="lg:col-span-1 space-y-4 sm:space-y-6">
             
             {/* Search Input */}
             <div className="relative">
@@ -142,26 +142,26 @@ export default function Outlets() {
               />
             </div>
 
-            {/* Region Selector */}
-            <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-4 shadow-lg">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-4 px-2">
+            {/* Region Selector — horizontal chips on small screens */}
+            <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-3 sm:p-4 shadow-lg">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-3 px-2">
                 <Navigation size={14} className="text-red-500" />
                 <span>{t('outlets.filterByRegion')}</span>
               </div>
-              <div className="space-y-1">
+              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-col lg:space-y-1 lg:overflow-visible lg:pb-0">
                 {REGIONS.map((reg) => {
                   const isActive = selectedRegion === reg.id;
                   return (
                     <button
                       key={reg.id}
                       onClick={() => setSelectedRegion(reg.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      className={`shrink-0 flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer lg:w-full lg:whitespace-normal ${
                         isActive
                           ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
                           : 'text-gray-300 hover:bg-gray-700/60 hover:text-white'
                       }`}
                     >
-                      <span>{t(reg.nameKey)}</span>
+                      <span className="truncate">{t(reg.nameKey)}</span>
                     </button>
                   );
                 })}
@@ -169,7 +169,7 @@ export default function Outlets() {
             </div>
 
             {/* Network Guarantee Card */}
-            <div className="bg-gray-800/50 border border-gray-700/60 rounded-2xl p-4">
+            <div className="hidden lg:block bg-gray-800/50 border border-gray-700/60 rounded-2xl p-4">
               <div className="flex items-start gap-3">
                 <ShieldCheck className="text-red-500 shrink-0 mt-0.5" size={20} />
                 <div>
@@ -192,15 +192,15 @@ export default function Outlets() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {filteredBranches.map((branch) => (
                 <div
                   key={branch.id}
-                  className="bg-gray-800 border border-gray-700/70 hover:border-red-600/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all group shadow-lg"
+                  className="bg-gray-800 border border-gray-700/70 hover:border-red-600/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all group shadow-lg min-w-0"
                 >
-                  <div>
+                  <div className="min-w-0">
                     {/* Depot Image Header */}
-                    <div className="relative h-48 bg-gray-900 overflow-hidden">
+                    <div className="relative h-36 sm:h-48 bg-gray-900 overflow-hidden">
                       <img
                         src={branch.image}
                         alt={t(branch.nameKey)}

@@ -65,11 +65,11 @@ export default function ShopsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 py-8 px-4 md:px-12">
+    <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Hero Header */}
-        <div className="text-center mb-10 sm:mb-12">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight mb-3 sm:mb-4">
             {t('shops.title')}
           </h1>
           <p className="text-slate-600 text-sm max-w-2xl mx-auto">

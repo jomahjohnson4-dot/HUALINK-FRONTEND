@@ -345,8 +345,8 @@ export default function Checkout({ cartItems = [], user, onClearCart }) {
   // Order Confirmation Screen
   if (orderComplete) {
     return (
-      <div className="bg-slate-50 min-h-[80vh] flex items-center justify-center py-12 px-6 font-sans">
-        <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200/80 p-8 md:p-10 shadow-xs text-center space-y-6">
+      <div className="bg-slate-50 min-h-[80vh] flex items-center justify-center py-10 sm:py-12 px-4 sm:px-6 font-sans">
+        <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-8 md:p-10 shadow-xs text-center space-y-6">
           <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto border border-emerald-200">
             <CheckCircle2 size={36} />
           </div>
@@ -372,21 +372,21 @@ export default function Checkout({ cartItems = [], user, onClearCart }) {
           )}
 
           <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-left space-y-2 text-xs">
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>{t('checkout.deliveryTo')}</span>
-              <span className="font-bold text-slate-900">{shippingData.fullName}</span>
+            <div className="flex justify-between gap-3 font-semibold text-slate-700">
+              <span className="shrink-0">{t('checkout.deliveryTo')}</span>
+              <span className="font-bold text-slate-900 min-w-0 truncate">{shippingData.fullName}</span>
             </div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>{t('checkout.region')}</span>
-              <span className="font-bold text-slate-900">{shippingData.region}</span>
+            <div className="flex justify-between gap-3 font-semibold text-slate-700">
+              <span className="shrink-0">{t('checkout.region')}</span>
+              <span className="font-bold text-slate-900 min-w-0 truncate">{shippingData.region}</span>
             </div>
-            <div className="flex justify-between font-semibold text-slate-700">
-              <span>{t('checkout.paymentOption')}</span>
-              <span className="font-bold text-slate-900">{shippingData.paymentMethod}</span>
+            <div className="flex justify-between gap-3 font-semibold text-slate-700">
+              <span className="shrink-0">{t('checkout.paymentOption')}</span>
+              <span className="font-bold text-slate-900 min-w-0 truncate">{shippingData.paymentMethod}</span>
             </div>
-            <div className="flex justify-between font-semibold text-slate-700 border-t border-slate-200 pt-2">
-              <span>{t('checkout.totalAmountLabel')}</span>
-              <span className="font-black text-red-600">{Number(confirmedTotal).toLocaleString()} TZS</span>
+            <div className="flex justify-between gap-3 font-semibold text-slate-700 border-t border-slate-200 pt-2">
+              <span className="shrink-0">{t('checkout.totalAmountLabel')}</span>
+              <span className="font-black text-red-600 whitespace-nowrap">{Number(confirmedTotal).toLocaleString()} TZS</span>
             </div>
           </div>
 
@@ -419,7 +419,7 @@ export default function Checkout({ cartItems = [], user, onClearCart }) {
   // Empty Cart View
   if (cartItems.length === 0 && !orderComplete) {
     return (
-      <div className="bg-slate-50 min-h-[70vh] flex flex-col items-center justify-center space-y-4 px-6 text-center font-sans">
+      <div className="bg-slate-50 min-h-[70vh] flex flex-col items-center justify-center space-y-4 px-4 sm:px-6 text-center font-sans">
         <div className="p-4 rounded-2xl bg-white border border-slate-200 text-slate-400">
           <ShoppingBag size={40} />
         </div>
@@ -443,7 +443,7 @@ export default function Checkout({ cartItems = [], user, onClearCart }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         
         {/* Header Navigation */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             to="/shop"
             className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-red-600 transition-colors"
@@ -464,12 +464,12 @@ export default function Checkout({ cartItems = [], user, onClearCart }) {
           </div>
         )}
 
-        <form onSubmit={handleSubmitOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <form onSubmit={handleSubmitOrder} className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8">
           
           {/* Shipping Form Details */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="md:col-span-7 space-y-6 min-w-0">
             
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+            <div className="bg-white p-4 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
               <div className="flex items-center gap-2 border-b border-slate-100 pb-4">
                 <Truck size={20} className="text-red-600" />
                 <h2 className="text-base font-black text-slate-900">{t('checkout.step1')}</h2>
@@ -599,8 +599,8 @@ export default function Checkout({ cartItems = [], user, onClearCart }) {
           </div>
 
           {/* Cart Sidebar */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6 sticky top-28">
+          <div className="md:col-span-5 space-y-6 min-w-0">
+            <div className="bg-white p-4 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6 md:sticky md:top-[100px]">
               <h2 className="text-base font-black text-slate-900 border-b border-slate-100 pb-4">
                 {t('checkout.orderSummary', { count: cartItems.length })}
               </h2>

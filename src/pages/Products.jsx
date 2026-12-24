@@ -119,13 +119,13 @@ export default function Products() {
     <div className="bg-gray-50 min-h-screen text-gray-900 pt-6 pb-20 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Top Distribution Banner */}
-        <div className="bg-gradient-to-r from-red-600 to-black rounded-3xl p-6 sm:p-10 mb-8 border border-red-900/40 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-r from-red-600 to-black rounded-3xl p-5 sm:p-8 lg:p-10 mb-6 sm:mb-8 border border-red-900/40 shadow-2xl relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-black/50 border border-red-500/30 rounded-full px-3 py-1 text-xs font-bold text-red-400 mb-4 uppercase tracking-wider">
-              <Zap size={14} />
+            <div className="inline-flex items-center gap-2 bg-black/50 border border-red-500/30 rounded-full px-3 py-1 text-[10px] sm:text-xs font-bold text-red-400 mb-3 sm:mb-4 uppercase tracking-wider">
+              <Zap size={14} className="shrink-0" />
               <span>{t('shop.eyebrow')}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black italic tracking-tight text-white uppercase">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black italic tracking-tight text-white uppercase">
               {t('shop.title')}
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 mt-2 font-medium">
@@ -135,7 +135,7 @@ export default function Products() {
         </div>
 
         {/* Main Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8">
           {/* Left Sidebar Filters */}
           <div className="lg:col-span-1 space-y-6">
             {/* Search Input */}
@@ -150,13 +150,13 @@ export default function Products() {
               />
             </div>
 
-            {/* Category Navigation Panel */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-4 px-2">
+            {/* Category Navigation Panel — horizontal chips on small screens */}
+            <div className="bg-white border border-gray-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-3 px-2">
                 <Filter size={14} className="text-[#E50914]" />
                 <span>{t('shop.categories')}</span>
               </div>
-              <div className="space-y-1">
+              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-col lg:space-y-1 lg:overflow-visible lg:pb-0">
                 {CATEGORIES.map((category) => {
                   const Icon = category.icon;
                   const isActive = activeSidebar === category.id;
@@ -165,19 +165,19 @@ export default function Products() {
                       key={category.id}
                       type="button"
                       onClick={() => handleSidebarSelect(category.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      className={`shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer lg:w-full lg:justify-between lg:whitespace-normal ${
                         isActive
                           ? 'bg-[#E50914] text-white shadow-md shadow-[#E50914]/25'
                           : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <Icon size={16} />
-                        <span>{t(category.nameKey)}</span>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <Icon size={16} className="shrink-0" />
+                        <span className="truncate">{t(category.nameKey)}</span>
                       </div>
                       <ChevronRight
                         size={14}
-                        className={isActive ? 'text-white' : 'text-gray-400'}
+                        className={`hidden lg:block ${isActive ? 'text-white' : 'text-gray-400'}`}
                       />
                     </button>
                   );
@@ -186,7 +186,7 @@ export default function Products() {
             </div>
 
             {/* Distribution Verification Badge Box */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
+            <div className="hidden lg:block bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
               <div className="flex items-start gap-3">
                 <ShieldCheck className="text-[#E50914] shrink-0 mt-0.5" size={20} />
                 <div>
@@ -204,7 +204,7 @@ export default function Products() {
           {/* Right Product Grid */}
           <div className="lg:col-span-3">
             {/* Header bar for product list */}
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-gray-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-6 pb-3 border-b border-gray-200">
               <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">
                 {t('shop.showing')}{' '}
                 <span className="text-gray-900 font-extrabold">{filteredProducts.length}</span>{' '}
@@ -246,7 +246,7 @@ export default function Products() {
 
             {/* Product Grid */}
             {filteredProducts.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 {filteredProducts.map((product, index) => (
                   <ProductCard
                     key={product.id || product._id || `item-${index}`}

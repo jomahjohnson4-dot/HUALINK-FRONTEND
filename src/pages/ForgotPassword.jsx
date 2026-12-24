@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mail, Lock, ArrowRight, CheckCircle2, AlertCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import api from '../api/axios';
+import Logo from '../components/Logo';
 
 const OTP_LENGTH = 6;
 
@@ -233,19 +234,16 @@ export default function ForgotPassword() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 flex flex-col">
-      {/* Minimal Auth Header */}
+      {/* Minimal Auth Header — matches Login and Register on every screen */}
       <header className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 py-4 w-full flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link to="/" className="flex items-center gap-2">
-              <span className="text-[#E50914] font-black italic text-xl">HUA</span>
-              <span className="text-black italic font-bold text-lg tracking-tight">LINK</span>
-            </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 w-full flex items-center justify-between gap-3">
+          <div className="min-w-0 shrink-0">
+            <Logo className="cursor-pointer" />
           </div>
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="shrink-0">
             <Link
               to="/login"
-              className="text-[#E50914] font-bold text-xs uppercase tracking-wider hover:text-[#C0040F]"
+              className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-800 hover:bg-gray-100 hover:text-[#E50914] font-bold text-xs cursor-pointer transition-all"
             >
               {t('forgot.backToSignIn')}
             </Link>
@@ -259,24 +257,24 @@ export default function ForgotPassword() {
         .fade-in { animation: fadeInUp 0.5s ease-out forwards; }
       `}</style>
 
-      {/* Split 2-Column Layout */}
-      <div className="min-h-[calc(100vh-80px)] w-full grid grid-cols-1 md:grid-cols-2 items-stretch">
-        {/* Left Column - Hero Image */}
-        <div className="relative w-full h-full min-h-[550px] flex overflow-hidden">
+      {/* Split 2-Column Layout: form first on phones, hero + form on md+ */}
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 items-stretch">
+        {/* Hero Column - hidden on mobile so the form is immediately usable */}
+        <div className="hidden md:flex md:order-1 relative w-full min-h-[calc(100vh-76px)] overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200"
             alt={t('forgot.altRecovery')}
-            className="w-full h-full object-cover rounded-none md:rounded-r-3xl"
+            className="w-full h-full object-cover md:rounded-r-3xl"
             style={{ animation: 'kenBurns 20s ease-in-out infinite alternate' }}
           />
-          <div className="absolute bottom-3 left-6 text-[10px] text-white/80">
+          <div className="absolute bottom-3 left-4 lg:left-6 text-[10px] text-white/80 max-w-[calc(100%-2rem)]">
             {t('forgot.codeValidity')}
           </div>
         </div>
 
-        {/* Right Column - Reset Form */}
-        <div className="flex flex-col h-full min-h-[550px] p-8 md:p-12 overflow-y-auto">
-          <div className="mb-8">
+        {/* Reset Form */}
+        <div className="order-1 md:order-2 flex flex-col justify-center w-full max-w-lg mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-8 lg:px-12 md:min-h-[calc(100vh-76px)]">
+          <div className="mb-6 sm:mb-8">
             {step === 'success' ? (
               <div className="text-center fade-in">
                 <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 font-black text-2xl">
@@ -374,7 +372,7 @@ export default function ForgotPassword() {
                 <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-3">
                   {t('forgot.passcodeLabel')}
                 </label>
-                <div className="flex gap-3 justify-center">
+                <div className="flex gap-2 sm:gap-3 justify-center">
                   {Array.from({ length: OTP_LENGTH }).map((_, index) => (
                     <input
                       key={index}
@@ -386,7 +384,7 @@ export default function ForgotPassword() {
                       onKeyDown={(e) => handleOtpKeyDown(e, index)}
                       autoComplete="one-time-code"
                       inputMode="numeric"
-                      className="w-10 h-12 bg-slate-50 border border-slate-200 rounded-xl text-lg font-black text-center text-slate-900 focus:bg-white focus:border-[#E50914] focus:outline-none transition-colors"
+                      className="w-9 sm:w-10 h-11 sm:h-12 bg-slate-50 border border-slate-200 rounded-xl text-lg font-black text-center text-slate-900 focus:bg-white focus:border-[#E50914] focus:outline-none transition-colors"
                     />
                   ))}
                 </div>

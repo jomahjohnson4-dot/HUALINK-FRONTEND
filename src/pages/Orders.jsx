@@ -151,7 +151,7 @@ export const Orders = () => {
   const activeRoute = resolveRouteForOrder(selectedOrder || {});
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 font-sans text-slate-900 bg-slate-50/50 min-h-screen">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 font-sans text-slate-900 bg-slate-50/50 min-h-screen">
       {/* Header Bar */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <div>
@@ -197,12 +197,12 @@ export const Orders = () => {
       ) : null}
 
       {loading && dispatches.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-3">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-12 text-center space-y-3">
           <RefreshCw size={32} className="mx-auto animate-spin text-red-500" />
           <p className="text-xs font-bold text-slate-500">{t('orders.loadingOrders')}</p>
         </div>
       ) : filteredDispatches.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-3">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-12 text-center space-y-3">
           <Package size={48} className="mx-auto text-slate-300" />
           <h3 className="text-base font-bold text-slate-800">{t('orders.noOrdersTitle')}</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
@@ -219,7 +219,7 @@ export const Orders = () => {
               </span>
             </div>
 
-            <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1">
+            <div className="space-y-3 max-h-[280px] md:max-h-[600px] overflow-y-auto pr-1">
               {filteredDispatches.map((item) => {
                 const isSelected = selectedOrder?.id === item.id;
                 return (
@@ -267,7 +267,7 @@ export const Orders = () => {
                 <DeliveryMap
                   order={selectedOrder}
                   route={activeRoute}
-                  height="380px"
+                  height="clamp(260px, 45vh, 380px)"
                 />
               </div>
 
@@ -325,15 +325,15 @@ export const Orders = () => {
                     selectedOrder.items.map((item, index) => (
                       <div
                         key={index}
-                        className="flex justify-between items-center text-xs"
+                        className="flex justify-between items-center gap-3 text-xs"
                       >
-                        <span className="text-slate-700 font-medium">
+                        <span className="text-slate-700 font-medium min-w-0 truncate">
                           <span className="font-bold text-slate-900">
                             {item.quantity || item.qty}x
                           </span>{' '}
                           {item.name}
                         </span>
-                        <span className="font-bold text-slate-900">
+                        <span className="font-bold text-slate-900 shrink-0 whitespace-nowrap">
                           {item.price || `${item.unitPrice?.toLocaleString()} TZS`}
                         </span>
                       </div>

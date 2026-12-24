@@ -130,7 +130,7 @@ function CarouselGroup({ title, products, scrollRef }) {
     <div className="relative space-y-4">
       {/* Section Header */}
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-xl font-black text-gray-900 tracking-tight">
+        <h2 className="text-lg sm:text-xl font-black text-gray-900 tracking-tight">
           {title}
         </h2>
         <Link
@@ -141,12 +141,12 @@ function CarouselGroup({ title, products, scrollRef }) {
         </Link>
       </div>
 
-      {/* Carousel Side Navigation Arrows */}
+      {/* Carousel Side Navigation Arrows (swipe on phones) */}
       <button
         type="button"
         aria-label={t('catalog.scrollLeft', { title })}
         onClick={() => scroll(-1)}
-        className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white border border-gray-200 text-gray-700 hover:bg-[#E50914] hover:text-white hover:border-[#E50914] rounded-full flex items-center justify-center shadow-md transition-all duration-200 active:scale-90 cursor-pointer"
+        className="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white border border-gray-200 text-gray-700 hover:bg-[#E50914] hover:text-white hover:border-[#E50914] rounded-full items-center justify-center shadow-md transition-all duration-200 active:scale-90 cursor-pointer"
       >
         <ChevronLeft size={18} />
       </button>
@@ -154,7 +154,7 @@ function CarouselGroup({ title, products, scrollRef }) {
         type="button"
         aria-label={t('catalog.scrollRight', { title })}
         onClick={() => scroll(1)}
-        className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white border border-gray-200 text-gray-700 hover:bg-[#E50914] hover:text-white hover:border-[#E50914] rounded-full flex items-center justify-center shadow-md transition-all duration-200 active:scale-90 cursor-pointer"
+        className="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white border border-gray-200 text-gray-700 hover:bg-[#E50914] hover:text-white hover:border-[#E50914] rounded-full items-center justify-center shadow-md transition-all duration-200 active:scale-90 cursor-pointer"
       >
         <ChevronRight size={18} />
       </button>

@@ -262,7 +262,7 @@ export default function ProductDetails() {
   if (!product) {
     return (
       <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 py-16 px-4">
-        <div className="max-w-xl mx-auto bg-white border border-gray-200 rounded-2xl p-10 text-center shadow-sm">
+        <div className="max-w-xl mx-auto bg-white border border-gray-200 rounded-2xl p-5 sm:p-10 text-center shadow-sm">
           <PackageX size={40} className="mx-auto text-gray-300 mb-4" />
           <h1 className="text-xl font-black text-gray-900 mb-2">{t('productDetail.notFound')}</h1>
           <p className="text-sm text-slate-600 mb-6">
@@ -312,7 +312,7 @@ export default function ProductDetails() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 py-8 px-4 md:px-12">
+    <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 py-8 px-4 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
       <nav className="max-w-7xl mx-auto mb-6">
         <ol className="flex items-center gap-2 text-xs font-medium text-slate-600 flex-wrap">
@@ -338,7 +338,7 @@ export default function ProductDetails() {
 
       {/* Single bordered panel: gallery + image + product details */}
       <div className="max-w-7xl mx-auto bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 lg:p-8 shadow-sm">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8">
         {/* Left Column - Vertical Thumbnail Gallery */}
         <div className="lg:col-span-2 hidden lg:block">
           <div className="flex flex-col gap-2">
@@ -365,12 +365,12 @@ export default function ProductDetails() {
         </div>
 
         {/* Center Column - Main Image (borderless, enlarged) */}
-        <div className="lg:col-span-4">
-          <div className="w-full flex items-center justify-center p-2 min-h-[380px] sm:min-h-[460px] border-0 shadow-none bg-transparent">
+        <div className="md:col-span-5 lg:col-span-4">
+          <div className="w-full flex items-center justify-center p-2 min-h-[240px] sm:min-h-[340px] lg:min-h-[460px] border-0 shadow-none bg-transparent">
             <img
               src={gallery[activeImage] || product.image}
               alt={product.name}
-              className="max-h-[450px] w-auto object-contain transition-all duration-300 hover:scale-105"
+              className="max-h-[300px] sm:max-h-[380px] lg:max-h-[450px] max-w-full w-auto object-contain transition-all duration-300 hover:scale-105"
             />
           </div>
 
@@ -397,7 +397,7 @@ export default function ProductDetails() {
         </div>
 
         {/* Right Column - Product Details */}
-        <div className="lg:col-span-6">
+        <div className="md:col-span-7 lg:col-span-6 min-w-0">
           {/* Brand */}
           <span className="text-[11px] font-black uppercase tracking-widest text-[#E50914] block mb-2">
             {t('productDetail.certified')}
@@ -527,8 +527,8 @@ export default function ProductDetails() {
                     key={key}
                     className="flex items-start justify-between gap-4 px-4 py-3 text-sm even:bg-white"
                   >
-                    <dt className="font-bold text-slate-600">{key}</dt>
-                    <dd className="font-semibold text-slate-900 text-right">{value}</dd>
+                    <dt className="font-bold text-slate-600 shrink-0">{key}</dt>
+                    <dd className="font-semibold text-slate-900 text-right min-w-0 break-words">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -590,7 +590,7 @@ export default function ProductDetails() {
                 to={`/product/${item.id}`}
                 className="group bg-white border border-gray-200/80 rounded-2xl p-3 sm:p-4 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 flex flex-col"
               >
-                <div className="relative w-full h-44 bg-white overflow-hidden mb-3 flex items-center justify-center p-3">
+                <div className="relative w-full h-28 sm:h-44 bg-white overflow-hidden mb-3 flex items-center justify-center p-2 sm:p-3">
                   <img
                     src={item.image}
                     alt={item.name}

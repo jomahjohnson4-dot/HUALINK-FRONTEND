@@ -233,10 +233,10 @@ export default function OrderTracking() {
   const stageLabelFor = getStatusLabel;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 font-sans text-slate-900 bg-slate-50/50 min-h-screen">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 font-sans text-slate-900 bg-slate-50/50 min-h-screen">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={() => navigate('/orders')}
@@ -247,11 +247,11 @@ export default function OrderTracking() {
           </button>
 
           <div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-red-100 text-red-600 rounded-lg flex items-center justify-center font-bold">
+            <div className="flex items-center gap-2 flex-wrap">
+              <div className="w-8 h-8 bg-red-100 text-red-600 rounded-lg flex items-center justify-center font-bold shrink-0">
                 <Truck size={18} />
               </div>
-              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 {t('tracking.title')}
               </h1>
             </div>
@@ -261,7 +261,7 @@ export default function OrderTracking() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 w-full md:w-auto">
+        <div className="flex items-center gap-2 flex-wrap w-full md:w-auto">
           {order ? (
             <span
               className={`px-3 py-1.5 border rounded-xl text-[10px] font-bold uppercase tracking-wider ${
@@ -291,14 +291,14 @@ export default function OrderTracking() {
       ) : null}
 
       {loading && !order ? (
-        <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-3">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-12 text-center space-y-3">
           <RefreshCw size={32} className="mx-auto animate-spin text-red-500" />
           <p className="text-xs font-bold text-slate-500">
             {t('tracking.loadingRoute')}
           </p>
         </div>
       ) : !order ? (
-        <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center space-y-3">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-12 text-center space-y-3">
           <Package size={48} className="mx-auto text-slate-300" />
           <h3 className="text-base font-bold text-slate-800">
             {t('tracking.nothingToTrack')}
@@ -316,7 +316,7 @@ export default function OrderTracking() {
       ) : (
         <>
           {/* Shipment summary strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
             <SummaryTile
               icon={Package}
               label={t('tracking.orderNumber')}
@@ -340,10 +340,10 @@ export default function OrderTracking() {
           </div>
 
           {/* Split view — timeline on the left, the live map on the right */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 items-start">
             {/* Map — stacks above the timeline on mobile */}
-            <div className="order-1 lg:order-2 lg:col-span-2 space-y-4">
-              <DeliveryMap order={order} route={route} height="480px" />
+            <div className="order-1 sm:order-2 sm:col-span-2 space-y-4 min-w-0">
+              <DeliveryMap order={order} route={route} height="clamp(260px, 45vh, 480px)" />
 
               {/* Itemised receipt */}
               <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
@@ -359,13 +359,13 @@ export default function OrderTracking() {
                         key={item.id || item.name}
                         className="flex justify-between items-center text-xs gap-4"
                       >
-                        <span className="text-slate-700 font-medium">
+                        <span className="text-slate-700 font-medium min-w-0 truncate">
                           <span className="font-bold text-slate-900">
                             {item.quantity}x
                           </span>{' '}
                           {item.name}
                         </span>
-                        <span className="font-bold text-slate-900 whitespace-nowrap">
+                        <span className="font-bold text-slate-900 whitespace-nowrap shrink-0">
                           {item.price}
                         </span>
                       </div>
@@ -421,7 +421,7 @@ export default function OrderTracking() {
             </div>
 
             {/* Timeline + live feed */}
-            <div className="order-2 lg:order-1 lg:col-span-1 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-8">
+            <div className="order-2 sm:order-1 sm:col-span-1 bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-8 min-w-0">
               <OrderStatusTimeline
                 status={order.status}
                 orderDate={order.fullDate}

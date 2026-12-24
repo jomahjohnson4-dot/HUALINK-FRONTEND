@@ -240,7 +240,7 @@ export default function Navbar({ user: userProp }) {
               <div className="relative">
                 <button
                   onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                  className="flex items-center gap-1.5 px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-900 font-bold text-xs cursor-pointer hover:bg-gray-100 transition-all"
+                  className="flex items-center gap-1.5 px-2 sm:px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-900 font-bold text-xs cursor-pointer hover:bg-gray-100 transition-all"
                 >
                   <div className="w-6 h-6 rounded bg-brand-red text-white flex items-center justify-center text-[10px] font-bold uppercase">
                     {(user?.name || user?.fullName || user?.email || 'U')[0]}

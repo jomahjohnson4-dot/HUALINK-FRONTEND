@@ -30,7 +30,7 @@ export default function MapPreview() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 font-sans bg-slate-50 min-h-screen">
       <h1 className="text-xl font-black text-slate-900 mb-4">{t('mapPreview.title')}</h1>
-      <DeliveryMap order={order} route={route} height="420px" />
+      <DeliveryMap order={order} route={route} height="clamp(260px, 45vh, 420px)" />
       <div className="bg-white border border-slate-200 rounded-3xl p-6 mt-6">
         <OrderStatusTimeline
           status={order.status}

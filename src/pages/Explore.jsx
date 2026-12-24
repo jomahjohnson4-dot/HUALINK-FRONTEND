@@ -259,43 +259,43 @@ export default function Explore() {
         </div>
 
         {/* Action Feature Badges */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-4 flex items-center gap-3">
-            <div className="p-2.5 bg-red-600/20 text-red-500 rounded-xl shrink-0">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-2 sm:gap-3 min-w-0">
+            <div className="p-2 sm:p-2.5 bg-red-600/20 text-red-500 rounded-xl shrink-0">
               <Truck size={20} />
             </div>
-            <div>
-              <h4 className="text-xs font-black text-white uppercase">{t('explore.bulkDispatch')}</h4>
+            <div className="min-w-0">
+              <h4 className="text-[11px] sm:text-xs font-black text-white uppercase break-words">{t('explore.bulkDispatch')}</h4>
               <p className="text-[10px] text-gray-400">{t('explore.bulkDispatchDesc')}</p>
             </div>
           </div>
 
-          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-4 flex items-center gap-3">
-            <div className="p-2.5 bg-orange-500/20 text-orange-400 rounded-xl shrink-0">
+          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-2 sm:gap-3 min-w-0">
+            <div className="p-2 sm:p-2.5 bg-orange-500/20 text-orange-400 rounded-xl shrink-0">
               <Palette size={20} />
             </div>
-            <div>
-              <h4 className="text-xs font-black text-white uppercase">{t('explore.teKelBranding')}</h4>
+            <div className="min-w-0">
+              <h4 className="text-[11px] sm:text-xs font-black text-white uppercase break-words">{t('explore.teKelBranding')}</h4>
               <p className="text-[10px] text-gray-400">{t('explore.teKelBrandingDesc')}</p>
             </div>
           </div>
 
-          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-4 flex items-center gap-3">
-            <div className="p-2.5 bg-blue-500/20 text-blue-400 rounded-xl shrink-0">
+          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-2 sm:gap-3 min-w-0">
+            <div className="p-2 sm:p-2.5 bg-blue-500/20 text-blue-400 rounded-xl shrink-0">
               <MapPin size={20} />
             </div>
-            <div>
-              <h4 className="text-xs font-black text-white uppercase">{t('explore.regionalHubs')}</h4>
+            <div className="min-w-0">
+              <h4 className="text-[11px] sm:text-xs font-black text-white uppercase break-words">{t('explore.regionalHubs')}</h4>
               <p className="text-[10px] text-gray-400">{t('explore.regionsDesc')}</p>
             </div>
           </div>
 
-          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-4 flex items-center gap-3">
-            <div className="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl shrink-0">
+          <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-2 sm:gap-3 min-w-0">
+            <div className="p-2 sm:p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl shrink-0">
               <Wrench size={20} />
             </div>
-            <div>
-              <h4 className="text-xs font-black text-white uppercase">{t('explore.techSupport')}</h4>
+            <div className="min-w-0">
+              <h4 className="text-[11px] sm:text-xs font-black text-white uppercase break-words">{t('explore.techSupport')}</h4>
               <p className="text-[10px] text-gray-400">{t('explore.techSupportDesc')}</p>
             </div>
           </div>
@@ -303,7 +303,7 @@ export default function Explore() {
 
         {/* RESTRICTED ADMIN / DEPOT MANAGEMENT PANEL */}
         {isAdminOrDepot && (
-          <div className="bg-gray-800/90 border border-red-600/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+          <div className="bg-gray-800/90 border border-red-600/40 rounded-3xl p-4 sm:p-8 space-y-6 shadow-2xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-700 pb-4">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-red-600 text-white rounded-xl">
@@ -341,9 +341,9 @@ export default function Explore() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8">
               {/* Product Form */}
-              <div className="lg:col-span-5 bg-gray-900/90 p-6 rounded-2xl border border-gray-700 space-y-4">
+              <div className="lg:col-span-5 bg-gray-900/90 p-4 sm:p-6 rounded-2xl border border-gray-700 space-y-4 min-w-0">
                 <div className="flex items-center gap-2 border-b border-gray-800 pb-3">
                   <PackagePlus className="text-red-500" size={18} />
                   <h3 className="text-xs font-black uppercase text-gray-200">
@@ -452,7 +452,7 @@ export default function Explore() {
               </div>
 
               {/* Product Inventory Table */}
-              <div className="lg:col-span-7 bg-gray-900/90 p-6 rounded-2xl border border-gray-700 overflow-x-auto">
+              <div className="lg:col-span-7 bg-gray-900/90 p-4 sm:p-6 rounded-2xl border border-gray-700 overflow-x-auto min-w-0">
                 <h3 className="text-xs font-black uppercase text-gray-200 mb-4">
                   {t('explore.depotProductStock')} ({products.length})
                 </h3>
@@ -460,7 +460,7 @@ export default function Explore() {
                 {products.length === 0 ? (
                   <p className="text-xs text-gray-400 py-6 text-center">{t('explore.noProductsFound')}</p>
                 ) : (
-                  <table className="w-full text-left text-xs border-collapse">
+                  <table className="w-full min-w-[460px] text-left text-xs border-collapse">
                     <thead>
                       <tr className="border-b border-gray-800 text-gray-400 uppercase text-[10px]">
                         <th className="py-2">{t('explore.product')}</th>
@@ -521,10 +521,10 @@ export default function Explore() {
         )}
 
         {/* Capabilities Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 sm:gap-8">
           
           {/* Sidebar Navigation */}
-          <div className="lg:col-span-1 space-y-6">
+          <div className="lg:col-span-1 space-y-4 sm:space-y-6 min-w-0">
             
             {/* Search Input */}
             <div className="relative">
@@ -584,9 +584,9 @@ export default function Explore() {
           </div>
 
           {/* Feature Grid */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-gray-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-gray-800">
               <div className="text-xs font-bold text-gray-400 uppercase tracking-wider">
                 {t('explore.showingSections')}{' '}
                 <span className="text-white font-extrabold">{filteredCards.length}</span>
@@ -601,7 +601,7 @@ export default function Explore() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {filteredCards.map((card) => (
                 <div
                   key={card.id}

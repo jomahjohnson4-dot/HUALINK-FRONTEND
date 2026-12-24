@@ -30,7 +30,7 @@ const ADMIN_NAV_ITEMS = [
 
 export default function AdminLayout({ children }) {
   const { t } = useTranslation();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -43,15 +43,15 @@ export default function AdminLayout({ children }) {
   return (
     <div className="bg-white min-h-screen font-sans text-slate-900">
       {/* Mobile sidebar overlay */}
-      {!isSidebarOpen && (
+      {isSidebarOpen && (
         <div 
           className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm md:hidden" 
-          onClick={() => setIsSidebarOpen(true)}
+          onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-navy-900 border-r border-navy-800 transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 md:relative md:border-r-0 md:shadow-none`}
+      <aside className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] bg-navy-900 border-r border-navy-800 transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 md:relative md:border-r-0 md:shadow-none`}
         aria-label="Admin navigation"
       >
         <div className="flex items-center justify-between h-16 px-4 bg-navy-900 border-b border-navy-800">
@@ -88,6 +88,7 @@ export default function AdminLayout({ children }) {
               <Link
                 key={item.to}
                 to={item.to}
+                onClick={() => setIsSidebarOpen(false)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-all ${
                   isActive
                     ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
@@ -134,12 +135,29 @@ export default function AdminLayout({ children }) {
       </aside>
 
       {/* Main Content */}
-      <div className={`md:pl-64 ${isSidebarOpen ? 'md:pl-64' : ''}`}>
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-6">
+      <div className="md:pl-64">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen(true)}
+            className="md:hidden mb-4 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold shadow-sm cursor-pointer"
+            aria-label={t('admin.nav.openSidebar', { defaultValue: 'Open navigation' })}
+          >
+            <MenuIcon size={18} />
+            <span>{t('admin.nav.panel')}</span>
+          </button>
           {children}
         </div>
       </div>
     </div>
+  );
+}
+
+function MenuIcon({ size }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
   );
 }
 

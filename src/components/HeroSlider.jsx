@@ -35,8 +35,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className="relative bg-slate-900 overflow-hidden"
-      style={{ height: 400 }}
+      className="relative bg-slate-900 overflow-hidden h-[450px] sm:h-[400px] lg:h-[480px]"
     >
       <div className="absolute inset-0 flex h-full">
         {/* Horizontal slide track: contained within this section (grid column 2) */}
@@ -64,15 +63,15 @@ export default function HeroSlider() {
 
       {/* Hero text content: overlays within column 2, bounded by grid cell width */}
       <div className="absolute inset-0 z-10 flex h-full items-center justify-center pointer-events-none">
-        <div className="w-full px-6 py-12 lg:px-8 lg:py-20 max-w-full pointer-events-auto">
-          <div className="max-w-lg space-y-5">
+        <div className="w-full px-4 sm:px-6 py-10 sm:py-12 lg:px-8 lg:py-20 max-w-full pointer-events-auto">
+          <div className="max-w-lg space-y-4 sm:space-y-5">
             <div className="inline-block border-l-4 border-brand-red pl-3">
               <span className="text-xs font-black uppercase tracking-widest text-brand-red">
                 {current.subtitle}
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none text-slate-900">
+            <h1 className="text-2xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none text-slate-900">
               {current.title}
             </h1>
 
@@ -83,7 +82,7 @@ export default function HeroSlider() {
             <div className="pt-2">
               <Link
                 to={buttonLinks[SLIDES_KEYS[currentSlide]] || '/shop'}
-                className="bg-brand-red hover:bg-brand-red-dark text-white font-bold text-xs uppercase tracking-wider px-8 py-3.5 rounded-full transition-all inline-flex items-center gap-2 shadow-lg shadow-brand-red/30 cursor-pointer"
+                className="bg-brand-red hover:bg-brand-red-dark text-white font-bold text-xs uppercase tracking-wider px-5 sm:px-8 py-3 sm:py-3.5 rounded-full transition-all inline-flex items-center gap-2 shadow-lg shadow-brand-red/30 cursor-pointer"
               >
                 <span>{current.buttonText}</span>
                 <ArrowRight size={14} />
@@ -95,40 +94,40 @@ export default function HeroSlider() {
 
       {/* Bottom feature bar */}
       <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-slate-200/80 bg-white/90 backdrop-blur-md shadow-xs">
-        <div className="max-w-7xl mx-auto px-6 py-3 grid grid-cols-3 gap-6 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-3">
-            <div className="p-2.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700">
-              <ShieldCheck size={18} />
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 grid grid-cols-3 gap-2 sm:gap-6 text-center md:text-left">
+          <div className="flex items-center justify-center md:justify-start gap-1.5 sm:gap-3 min-w-0">
+            <div className="p-1.5 sm:p-2.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 shrink-0">
+              <ShieldCheck size={16} />
             </div>
-            <div>
-              <span className="block text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+            <div className="min-w-0">
+              <span className="block text-[9px] sm:text-xs font-extrabold text-slate-900 uppercase tracking-wider truncate">
                 {t('common.verified')}
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold">Quality Checked</span>
+              <span className="hidden sm:block text-[10px] text-slate-500 font-semibold">Quality Checked</span>
             </div>
           </div>
 
-          <div className="flex items-center justify-center md:justify-start gap-3 border-x border-slate-200 px-4">
-            <div className="p-2.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700">
-              <Truck size={18} />
+          <div className="flex items-center justify-center md:justify-start gap-1.5 sm:gap-3 border-x border-slate-200 px-1 sm:px-4 min-w-0">
+            <div className="p-1.5 sm:p-2.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 shrink-0">
+              <Truck size={16} />
             </div>
-            <div>
-              <span className="block text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+            <div className="min-w-0">
+              <span className="block text-[9px] sm:text-xs font-extrabold text-slate-900 uppercase tracking-wider truncate">
                 Direct Dispatch
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold">All Tanzania Regions</span>
+              <span className="hidden sm:block text-[10px] text-slate-500 font-semibold">All Tanzania Regions</span>
             </div>
           </div>
 
-          <div className="flex items-center justify-center md:justify-start gap-3">
-            <div className="p-2.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700">
-              <Layers size={18} />
+          <div className="flex items-center justify-center md:justify-start gap-1.5 sm:gap-3 min-w-0">
+            <div className="p-1.5 sm:p-2.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 shrink-0">
+              <Layers size={16} />
             </div>
-            <div>
-              <span className="block text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+            <div className="min-w-0">
+              <span className="block text-[9px] sm:text-xs font-extrabold text-slate-900 uppercase tracking-wider truncate">
                 TeKeL Services
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold">Branding & Tech</span>
+              <span className="hidden sm:block text-[10px] text-slate-500 font-semibold">Branding & Tech</span>
             </div>
           </div>
         </div>

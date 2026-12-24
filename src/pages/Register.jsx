@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import api from '../api/axios';
 import { requestSignupOtp, verifyOtp } from '../api/verificationService';
 import OtpVerificationModal from '../components/modals/OtpVerificationModal';
+import Logo from '../components/Logo';
+import { LANGUAGES } from '../hooks/useLanguage';
 import {
   User,
   Mail,
@@ -18,11 +20,13 @@ import {
   ShieldCheck,
   AlertCircle,
   AlertTriangle,
+  Globe,
 } from 'lucide-react';
 
 export default function Register({ onRegisterSuccess }) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [isLangOpen, setIsLangOpen] = useState(false);
   const [accountType, setAccountType] = useState('buyer');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -272,19 +276,61 @@ export default function Register({ onRegisterSuccess }) {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 flex flex-col">
-      {/* Minimal Auth Header */}
+      {/* Minimal Auth Header — mirrors the Login surface on every screen */}
       <header className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 py-4 w-full flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link to="/" className="flex items-center gap-2">
-              <span className="text-[#E50914] font-black italic text-xl">HUA</span>
-              <span className="text-black italic font-bold text-lg tracking-tight">LINK</span>
-            </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 w-full flex items-center justify-between gap-3">
+          <div className="min-w-0 shrink-0">
+            <Logo className="cursor-pointer" />
           </div>
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setIsLangOpen((o) => !o)}
+                aria-label={t('common.language')}
+                aria-expanded={isLangOpen}
+                className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 border border-gray-200 bg-gray-50 rounded-full text-xs font-semibold text-gray-900 hover:bg-gray-100 transition-all cursor-pointer"
+              >
+                <Globe size={14} className="text-gray-500 shrink-0" />
+                <span className="hidden sm:inline font-bold">
+                  {LANGUAGES.find((lang) => lang.code === i18n.language)?.label || 'English'}
+                </span>
+                <span className="sm:hidden font-bold uppercase">
+                  {i18n.language?.slice(0, 2) || 'EN'}
+                </span>
+              </button>
+
+              {isLangOpen && (
+                <div className="absolute right-0 mt-2 w-44 bg-white border border-gray-200 shadow-lg py-2 z-50 rounded-lg">
+                  {LANGUAGES.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => {
+                        i18n.changeLanguage(lang.code);
+                        setIsLangOpen(false);
+                      }}
+                      className="w-full text-left px-3 py-2 text-xs font-semibold flex items-center gap-2 hover:bg-gray-50 transition-colors cursor-pointer"
+                    >
+                      <span>{lang.flag}</span>
+                      <span
+                        className={
+                          i18n.language === lang.code
+                            ? 'text-[#E50914] font-bold'
+                            : 'text-gray-600'
+                        }
+                      >
+                        {lang.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <Link
               to="/login"
-              className="flex items-center gap-1.5 px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-800 hover:bg-gray-100 hover:text-[#E50914] font-bold text-xs cursor-pointer transition-all"
+              className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 border border-gray-200 rounded-full bg-gray-50 text-gray-800 hover:bg-gray-100 hover:text-[#E50914] font-bold text-xs cursor-pointer transition-all"
             >
               <span>{t('register.signIn')}</span>
             </Link>
@@ -304,39 +350,39 @@ export default function Register({ onRegisterSuccess }) {
         .fade-in { animation: fadeInUp 0.6s ease-out forwards; }
       `}</style>
 
-      {/* Split 2-Column Layout */}
-      <div className="min-h-[calc(100vh-80px)] w-full grid grid-cols-1 md:grid-cols-2 items-stretch">
-        {/* Left Column - Hero Image with Feature Badges */}
-        <div className="relative w-full h-full min-h-[550px] flex overflow-hidden">
+      {/* Split 2-Column Layout: form first on phones, hero + form on md+ */}
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 items-stretch">
+        {/* Hero Column - hidden on mobile so the form is immediately usable */}
+        <div className="hidden md:flex md:order-1 relative w-full min-h-[calc(100vh-76px)] overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1505075489807-bfee9915866e?auto=format&fit=crop&q=80&w=1200"
             alt={t('register.altWarehouse')}
-            className="w-full h-full object-cover rounded-none md:rounded-r-3xl"
+            className="w-full h-full object-cover md:rounded-r-3xl"
             style={{ animation: 'kenBurns 20s ease-in-out infinite alternate' }}
           />
 
           {/* Floating Feature Badges */}
-          <div className="absolute top-10 right-8 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full text-xs font-bold text-slate-900 shadow-xl border-l-4 border-[#E50914] animate-bounce">
+          <div className="absolute top-10 right-3 lg:right-8 bg-white/95 backdrop-blur-md px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-[10px] lg:text-xs font-bold text-slate-900 shadow-xl border-l-4 border-[#E50914] animate-bounce max-w-[calc(100%-1.5rem)] truncate">
             {t('register.badgeVerified')}
           </div>
-          <div className="absolute top-1/3 left-8 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full text-xs font-bold text-slate-900 shadow-xl border-l-4 border-[#E50914] animate-pulse">
+          <div className="absolute top-1/3 left-3 lg:left-8 bg-white/95 backdrop-blur-md px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-[10px] lg:text-xs font-bold text-slate-900 shadow-xl border-l-4 border-[#E50914] animate-pulse max-w-[calc(100%-1.5rem)] truncate">
             {t('register.badgeFactory')}
           </div>
-          <div className="absolute bottom-1/3 right-12 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full text-xs font-bold text-slate-900 shadow-xl border-l-4 border-[#E50914] animate-[floatBadge_4s_ease-in-out_infinite]">
+          <div className="absolute bottom-1/3 right-4 lg:right-12 bg-white/95 backdrop-blur-md px-3 lg:px-5 py-2 lg:py-2.5 rounded-full text-[10px] lg:text-xs font-bold text-slate-900 shadow-xl border-l-4 border-[#E50914] animate-[floatBadge_4s_ease-in-out_infinite] max-w-[calc(100%-2rem)] truncate">
             {t('register.badgeDelivery')}
           </div>
 
           {/* Disclaimer */}
-          <div className="absolute bottom-3 left-6 text-[10px] text-white/80">
+          <div className="absolute bottom-3 left-4 lg:left-6 text-[10px] text-white/80 max-w-[calc(100%-2rem)]">
             {t('register.disclaimer')}
           </div>
         </div>
 
-        {/* Right Column - Registration Form */}
-        <div className="flex flex-col h-full min-h-[550px] p-8 md:p-12 overflow-y-auto">
+        {/* Registration Form */}
+        <div className="order-1 md:order-2 flex flex-col justify-center w-full max-w-lg mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-8 lg:px-12 md:min-h-[calc(100vh-76px)]">
           {/* Header */}
-          <div className="mb-8">
-            <h2 className="text-3xl font-black text-slate-900 tracking-tight mb-2">
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-2">
               {t('register.title')}
             </h2>
             <p className="text-sm font-semibold text-slate-500">
@@ -360,32 +406,32 @@ export default function Register({ onRegisterSuccess }) {
             </div>
           )}
 
-          <form className="space-y-5" onSubmit={handleRegister}>
+          <form className="space-y-4" onSubmit={handleRegister}>
             {/* Account Type Switcher */}
             <div className="p-1.5 bg-slate-100 rounded-2xl flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setAccountType('buyer')}
-                className={`flex-1 py-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`flex-1 min-w-0 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
                   accountType === 'buyer'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <ShoppingBag size={16} className={accountType === 'buyer' ? 'text-red-600' : ''} />
-                <span>{t('register.buyer')}</span>
+                <ShoppingBag size={16} className={`shrink-0 ${accountType === 'buyer' ? 'text-red-600' : ''}`} />
+                <span className="truncate">{t('register.buyer')}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setAccountType('wholesale')}
-                className={`flex-1 py-3 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`flex-1 min-w-0 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
                   accountType === 'wholesale'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <Building2 size={16} className={accountType === 'wholesale' ? 'text-red-600' : ''} />
-                <span>{t('register.wholesale')}</span>
+                <Building2 size={16} className={`shrink-0 ${accountType === 'wholesale' ? 'text-red-600' : ''}`} />
+                <span className="truncate">{t('register.wholesale')}</span>
               </button>
             </div>
 
@@ -406,7 +452,7 @@ export default function Register({ onRegisterSuccess }) {
                     value={formData.companyName}
                     onChange={handleChange}
                     placeholder={t('register.companyPlaceholder')}
-                    className="block w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors"
+                    className="block w-full pl-11 sm:pl-12 pr-4 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -455,7 +501,7 @@ export default function Register({ onRegisterSuccess }) {
             </div>
 
             {/* Phone & Region */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div>
                 <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
                   {t('register.phoneNumber')}
@@ -471,7 +517,7 @@ export default function Register({ onRegisterSuccess }) {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder={t('register.phonePlaceholder')}
-                    className="block w-full pl-11 pr-3 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors"
+                    className="block w-full pl-11 pr-3 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -488,7 +534,7 @@ export default function Register({ onRegisterSuccess }) {
                     name="region"
                     value={formData.region}
                     onChange={handleChange}
-                    className="block w-full pl-11 pr-8 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors appearance-none cursor-pointer"
+                    className="block w-full pl-11 pr-8 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors appearance-none cursor-pointer"
                   >
                     {regions.map((reg) => (
                       <option key={reg} value={reg}>
@@ -516,7 +562,7 @@ export default function Register({ onRegisterSuccess }) {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="block w-full pl-12 pr-12 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors"
+                  className="block w-full pl-11 sm:pl-12 pr-12 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:bg-white focus:border-red-600 focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
@@ -544,7 +590,7 @@ export default function Register({ onRegisterSuccess }) {
           </form>
 
           {/* Footer Info */}
-          <div className="mt-8 border-t border-slate-100 pt-6 space-y-4">
+          <div className="mt-6 sm:mt-8 border-t border-slate-100 pt-5 sm:pt-6 space-y-4">
             <div className="flex items-center justify-center gap-2 text-xs text-slate-500 font-semibold">
               <ShieldCheck size={16} className="text-red-600" />
               <span>{t('register.securePortal')}</span>

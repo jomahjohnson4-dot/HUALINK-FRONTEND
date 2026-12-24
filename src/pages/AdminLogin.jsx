@@ -70,7 +70,7 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
-      <header className="border-b border-slate-800/80 px-5 sm:px-8 py-4 flex items-center justify-between">
+      <header className="border-b border-slate-800/80 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Logo className="cursor-pointer" />
         </div>
@@ -83,8 +83,11 @@ export default function AdminLogin() {
             className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 bg-slate-900 rounded-full text-[11px] font-bold text-slate-200 hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <Globe size={13} className="text-slate-400" />
-            <span>
+            <span className="hidden sm:inline">
               {LANGUAGES.find((lang) => lang.code === i18n.language)?.label || 'English'}
+            </span>
+            <span className="sm:hidden uppercase">
+              {i18n.language?.slice(0, 2) || 'EN'}
             </span>
           </button>
 
@@ -112,7 +115,7 @@ export default function AdminLogin() {
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md bg-slate-900/70 border border-slate-800 rounded-3xl p-7 sm:p-9 shadow-2xl">
+        <div className="w-full max-w-md bg-slate-900/70 border border-slate-800 rounded-3xl p-5 sm:p-9 shadow-2xl">
           <div className="flex flex-col items-center text-center mb-7">
             <span className="h-14 w-14 rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-4">
               <Lock size={24} strokeWidth={2.2} />
@@ -198,7 +201,7 @@ export default function AdminLogin() {
             </button>
           </form>
 
-          <div className="flex items-center justify-between mt-6 pt-5 border-t border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-6 pt-5 border-t border-slate-800">
             <Link
               to="/login"
               className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-white transition-colors"
@@ -206,7 +209,7 @@ export default function AdminLogin() {
               <ArrowLeft size={13} />
               {t('auth.admin.backToLogin')}
             </Link>
-            <span className="text-[10px] font-bold text-slate-600">{t('auth.admin.shortcut')}</span>
+            <span className="hidden sm:inline text-[10px] font-bold text-slate-600">{t('auth.admin.shortcut')}</span>
           </div>
         </div>
       </main>

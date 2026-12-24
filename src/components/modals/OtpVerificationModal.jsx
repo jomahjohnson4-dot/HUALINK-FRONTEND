@@ -214,9 +214,9 @@ export default function OtpVerificationModal({
       aria-labelledby="otp-modal-title"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-fade-in-up"
     >
-      <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto bg-white rounded-3xl border border-slate-200 shadow-2xl">
         {/* Header */}
-        <div className="relative bg-gradient-to-br from-red-600 to-red-700 px-6 py-6 text-white">
+        <div className="relative bg-gradient-to-br from-red-600 to-red-700 px-4 sm:px-6 py-6 text-white">
           <button
             type="button"
             onClick={onClose}
@@ -245,9 +245,9 @@ export default function OtpVerificationModal({
           ) : null}
         </div>
 
-        <form onSubmit={handleSubmit} className="px-6 py-6 space-y-5">
+        <form onSubmit={handleSubmit} className="px-4 sm:px-6 py-6 space-y-5">
           {/* Code boxes */}
-          <div className="flex justify-center gap-2" onPaste={(e) => e.preventDefault()}>
+          <div className="flex justify-center gap-1.5 sm:gap-2" onPaste={(e) => e.preventDefault()}>
             {Array.from({ length }).map((_, index) => (
               <input
                 key={index}
@@ -272,7 +272,7 @@ export default function OtpVerificationModal({
                   inputsRef.current[Math.min(pasted.length, length - 1)]?.focus();
                 }}
                 aria-label={t('otp.digitAria', { index: index + 1, length })}
-                className={`w-full max-w-[52px] h-14 text-center text-xl font-black rounded-xl border-2 bg-slate-50 text-slate-900 outline-none transition-all focus:bg-white focus:border-red-600 focus:ring-4 focus:ring-red-500/10 ${
+                className={`w-full min-w-0 max-w-[48px] h-12 sm:h-14 text-center text-lg sm:text-xl font-black rounded-xl border-2 bg-slate-50 text-slate-900 outline-none transition-all focus:bg-white focus:border-red-600 focus:ring-4 focus:ring-red-500/10 ${
                   error ? 'border-red-300' : 'border-slate-200'
                 }`}
               />

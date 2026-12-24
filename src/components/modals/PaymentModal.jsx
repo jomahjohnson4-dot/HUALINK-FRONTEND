@@ -107,10 +107,10 @@ export default function PaymentModal({
         role="dialog"
         aria-modal="true"
         aria-label={t('payment.modalAria')}
-        className="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden"
+        className="relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-100">
+        <div className="sticky top-0 z-10 bg-white flex items-center gap-3 px-5 py-4 border-b border-gray-100">
           <ProviderTile provider={provider} />
           <div className="min-w-0">
             <p className="text-sm font-extrabold text-gray-900 leading-tight">

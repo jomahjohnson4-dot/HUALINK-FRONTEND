@@ -7,6 +7,7 @@ import {
   RefreshCw,
   ShieldCheck,
   WifiOff,
+  Zap,
 } from 'lucide-react';
 import API from '../api/axios';
 import { productsCatalog } from '../data/productsCatalog';
@@ -119,12 +120,13 @@ export default function Marketplace() {
     <div className="bg-gray-50 min-h-screen text-gray-900 pt-6 pb-20 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Top Distribution Banner */}
-        <div className="bg-gradient-to-r from-red-600 to-black rounded-3xl p-6 sm:p-10 mb-8 border border-red-900/40 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-r from-red-600 to-black rounded-3xl p-5 sm:p-8 lg:p-10 mb-6 sm:mb-8 border border-red-900/40 shadow-2xl relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-black/50 border border-red-500/30 rounded-full px-3 py-1 text-xs font-bold text-red-400 mb-4 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 bg-black/50 border border-red-500/30 rounded-full px-3 py-1 text-[10px] sm:text-xs font-bold text-red-400 mb-3 sm:mb-4 uppercase tracking-wider">
+              <Zap size={14} className="shrink-0" />
               <span>{t('shop.eyebrow')}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black italic tracking-tight text-white uppercase">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black italic tracking-tight text-white uppercase">
               {t('shop.title')}
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 mt-2 font-medium">
@@ -134,7 +136,7 @@ export default function Marketplace() {
         </div>
 
         {/* Main Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8">
           {/* Left Sidebar Filters */}
           <div className="lg:col-span-1 space-y-6">
             {/* Search Input */}
@@ -149,19 +151,19 @@ export default function Marketplace() {
               />
             </div>
 
-            {/* Category Filter Pills */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-4 px-2">
+            {/* Category Filter Pills — horizontally scrollable on phones */}
+            <div className="bg-white border border-gray-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-3 px-2">
                 <Filter size={14} className="text-[#E50914]" />
                 <span>{t('shop.categories')}</span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
                 {CATEGORIES.map((category) => (
                   <button
                     key={category.id}
                     type="button"
                     onClick={() => setSelectedCategory(category.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                       selectedCategory === category.id
                         ? 'bg-[#E50914] text-white shadow-md shadow-[#E50914]/25'
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
@@ -174,7 +176,7 @@ export default function Marketplace() {
             </div>
 
             {/* Distribution Verification Badge Box */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
+            <div className="hidden lg:block bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
               <div className="flex items-start gap-3">
                 <ShieldCheck className="text-[#E50914] shrink-0 mt-0.5" size={20} />
                 <div>
@@ -192,7 +194,7 @@ export default function Marketplace() {
           {/* Right Product Grid */}
           <div className="lg:col-span-3">
             {/* Header bar for product list */}
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-gray-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-6 pb-3 border-b border-gray-200">
               <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">
                 {t('shop.showing')}{' '}
                 <span className="text-gray-900 font-extrabold">{filteredProducts.length}</span>{' '}
@@ -234,7 +236,7 @@ export default function Marketplace() {
 
             {/* Product Grid */}
             {filteredProducts.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 {filteredProducts.map((product, index) => (
                   <ProductCard
                     key={product.id || product._id || `item-${index}`}

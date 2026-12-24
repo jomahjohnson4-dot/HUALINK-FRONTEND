@@ -67,20 +67,20 @@ export default function Documentation() {
       
       {/* Top Docs Header Bar */}
       <header className="bg-white border-b border-slate-200 sticky top-[64px] sm:top-[76px] z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           
-          <div className="flex items-center gap-6">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-full border-2 border-red-600 flex items-center justify-center font-black tracking-tighter text-sm bg-white">
+          <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+            <Link to="/" className="flex items-center gap-2 shrink-0">
+              <div className="w-9 h-9 rounded-full border-2 border-red-600 flex items-center justify-center font-black tracking-tighter text-sm bg-white shrink-0">
                 <span className="text-red-600 italic">H</span>
                 <span className="text-black italic -ml-0.5">L</span>
               </div>
-              <span className="font-black text-lg tracking-tight italic">
-                <span className="text-red-600">HUA</span>LINK <span className="text-xs font-bold text-slate-500 uppercase not-italic">{t('docs.brandDocs')}</span>
+              <span className="font-black text-base sm:text-lg tracking-tight italic">
+                <span className="text-red-600">HUA</span>LINK <span className="hidden sm:inline text-xs font-bold text-slate-500 uppercase not-italic">{t('docs.brandDocs')}</span>
               </span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-2 text-xs font-bold">
+            <nav className="hidden sm:flex items-center gap-2 text-xs font-bold">
               <Link to="/docs" className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-900">
                 {t('docs.nav.documentation')}
               </Link>
@@ -136,7 +136,7 @@ export default function Documentation() {
       </header>
 
       {/* Hero Section */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 text-center max-w-4xl mx-auto space-y-6">
+      <section className="py-10 sm:py-24 px-4 sm:px-6 lg:px-8 text-center max-w-4xl mx-auto space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-black uppercase tracking-wider">
           <ShieldCheck size={14} />
           <span>{t('docs.badge')}</span>
@@ -155,7 +155,7 @@ export default function Documentation() {
         <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/docs/help"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-2xl shadow-xl shadow-red-600/25 transition-all"
+            className="inline-flex items-center gap-2 px-5 sm:px-8 py-3.5 sm:py-4 bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-2xl shadow-xl shadow-red-600/25 transition-all"
           >
             <span>{t('docs.cta.browseHelp')}</span>
             <ArrowRight size={18} />
@@ -165,9 +165,9 @@ export default function Documentation() {
 
       {/* Metrics Grid */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {stats.map((stat, idx) => (
-            <div key={idx} className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs text-center space-y-2">
+            <div key={idx} className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-xs text-center space-y-2">
               <div className="text-3xl font-black text-slate-900">{stat.value}</div>
               <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">{stat.label}</p>
             </div>
@@ -179,14 +179,14 @@ export default function Documentation() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <h2 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">{t('docs.exploreHeading')}</h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {quickCategories.map((cat, idx) => {
             const IconComponent = cat.icon;
             return (
               <Link
                 key={idx}
                 to={cat.link}
-                className="bg-white p-8 rounded-3xl border border-slate-200/80 hover:border-red-600 hover:shadow-xl hover:shadow-slate-200/50 transition-all group flex flex-col justify-between space-y-4"
+                className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200/80 hover:border-red-600 hover:shadow-xl hover:shadow-slate-200/50 transition-all group flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100 group-hover:bg-red-600 group-hover:text-white transition-colors">

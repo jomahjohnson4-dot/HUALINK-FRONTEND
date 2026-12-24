@@ -123,23 +123,23 @@ export default function TopRankingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 py-8 px-4 md:px-12 space-y-8">
+    <div className="min-h-screen bg-[#F5F5F5] font-sans text-slate-900 py-8 px-4 sm:px-6 lg:px-8 space-y-8">
       {/* ================= HERO BANNER ================= */}
       <section className="max-w-7xl mx-auto">
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
+        <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-8 shadow-sm mb-6 sm:mb-8">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
             {t('ranking.title')}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-4 mb-6">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-6">
             <div className="relative">
-              <button className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-sm cursor-pointer hover:bg-gray-50 transition-colors">
+              <button className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-3 sm:px-5 py-2 font-semibold text-xs sm:text-sm cursor-pointer hover:bg-gray-50 transition-colors">
                 <span>{t('ranking.globalRankings')}</span>
                 <ChevronDown size={14} className="text-gray-500" />
               </button>
             </div>
             <div className="relative">
-              <button className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2 font-semibold text-sm cursor-pointer hover:bg-gray-50 transition-colors">
+              <button className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-3 sm:px-5 py-2 font-semibold text-xs sm:text-sm cursor-pointer hover:bg-gray-50 transition-colors">
                 <span>{t('ranking.allCategories')}</span>
                 <ChevronDown size={14} className="text-gray-500" />
               </button>
@@ -203,7 +203,7 @@ export default function TopRankingPage() {
                 {t(categoryBlock.categoryKey || categoryBlock.category)}
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {categoryBlock.items.map((item) => (
                   <Link
                     key={item.title}
