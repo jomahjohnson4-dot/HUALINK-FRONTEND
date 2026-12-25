@@ -15,6 +15,7 @@ import {
 import heroImage from '../assets/hero.png';
 import { formatPrice } from './productFormat';
 import { useCart } from '../context/CartContext';
+import { getLocalizedProductName } from '../utils/productI18n';
 
 /**
  * Action metadata for the floating quick-action button.
@@ -94,7 +95,7 @@ export function RatingStars({ rating, reviews }) {
  * therefore never leave a broken image or raw alt text in the card.
  */
 export function ProductImage({ product, className, ...rest }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [stage, setStage] = useState('primary');
 
   const src =
@@ -128,7 +129,7 @@ export function ProductImage({ product, className, ...rest }) {
   return (
     <img
       src={src}
-      alt={product.name || product.title || t('product.productImage')}
+      alt={getLocalizedProductName(product, i18n.language) || product.name || product.title || t('product.productImage')}
       loading="lazy"
       onError={handleError}
       className={className}
@@ -155,14 +156,14 @@ export default function ProductCard({
 
   // Every label on the card resolves through i18next, so the card follows the
   // header language switcher instantly.
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // The shared cart is the single source of truth for the basket, so the
   // floating quick-cart button works on every surface — including the ones
   // that never wire up an `onAction` handler.
   const { addToCart, openCart } = useCart();
 
-  const name = product.name || product.title || t('product.product');
+  const name = getLocalizedProductName(product, i18n.language) || product.name || product.title || t('product.product');
   const reviews = product.reviewsCount ?? product.reviews;
   const detailLink = `/product/${product.id}`;
 

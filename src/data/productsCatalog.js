@@ -74,7 +74,7 @@ export const productsCatalog = [
   },
   {
     id: 'airpods-pro-wireless',
-    name: 'Hualink Wireless AirPods Pro with Active Noise Cancellation',
+    name: 'Hualink Wireless Earbuds with Active Noise Cancellation',
     category: 'Audio & Sound',
     categorySlug: 'audio',
     price: 'TSh 55,000',
@@ -135,7 +135,7 @@ export const productsCatalog = [
   },
   {
     id: 'iphone-pro-series',
-    name: 'Apple iPhone Pro Series (Grade A Certified)',
+    name: 'Apple iPhone Pro Series',
     category: 'Smartphones',
     categorySlug: 'smartphones',
     price: 'TSh 1,250,000',

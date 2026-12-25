@@ -72,7 +72,7 @@
     "edit": "Hariri",
     "retry": "Jaribu Tena",
     "back": "Rudi",
-    "next": "Endelea",
+    "next": "Inayofuata",
     "submit": "Wasilisha",
     "yes": "Ndiyo",
     "no": "Hapana",
@@ -87,7 +87,9 @@
     "liveSupportBranch": "Msaada wa Moja kwa Moja & Maswali ya Tarafa",
     "branchServiceDesk": "Kitanda cha Mawasiliano ya Tarafa na Huduma",
     "branchServiceDeskBody": "Omba kuhusu stock ya magofu, huduma na shughuli za kufanya kwa Tarafa kwa wakati halisi.",
-    "notFoundTitle": "404 - Ukurasa Hujapatikana"
+    "notFoundTitle": "404 - Ukurasa Hujapatikana",
+    "noProducts": "Hakuna bidhaa zilizopatikana katika kategoria hii.",
+    "previous": "Iliyotangulia"
   },
   "auth": {
     "signInOrCreateAccount": "Ingia au funga akaunti",
@@ -158,7 +160,8 @@
     "emailAddress": "info@hualink.co.tz",
     "aboutDesc": "Kuonesha pia mishtari kwa bidhaa inayotumwa, usimamizi wa hifadhi uliojikwa, na mtandao wa uwasilishaji mikoa wa mwilini.",
     "copyright": "Haki zote zimehifadhiwa. © 2026 HUALINK DISTRIBUTION.",
-    "brandTag": "USAMBASHAJI"
+    "brandTag": "USAMBASHAJI",
+    "helpCenter": "Kituo cha Msaada"
   },
   "hero": {
     "slide1": {
@@ -292,7 +295,70 @@
     "consumerElectronics": "Vifaa vya Elektroniki",
     "more": "Zaidi",
     "appDownload": "Pakete App",
-    "freeDelivery": "Pepea bure ya mikoa kwa malipo kubwa ya viumbe vyaji na simu za kore."
+    "freeDelivery": "Pepea bure ya mikoa kwa malipo kubwa ya viumbe vyaji na simu za kore.",
+    "heroHeadline": "Elektroniki za jumla, zinasafirishwa kote Tanzania",
+    "heroSubheadline": "Vinjari elektroniki na vifaa vya nyumbani kutoka Hualink Distribution.",
+    "browseCategories": "Vinjari kategoria",
+    "trendingElectronics": "Zinazovuma katika Elektroniki",
+    "trendingHomeAppliances": "Zinazovuma katika Vifaa vya Nyumbani",
+    "howItWorksEyebrow": "Jinsi inavyofanya kazi",
+    "howItWorksTitle": "Agiza kwa hatua tatu rahisi",
+    "howItWorksSubtitle": "Kutoka kuvinjari hadi malipo, kila kitu hufanyika mahali pamoja.",
+    "steps": {
+      "step1": {
+        "title": "Fungua akaunti",
+        "description": "Ingia au fungua akaunti ili kuweka oda na kuona historia ya oda zako.",
+        "linkText": "Fungua akaunti"
+      },
+      "step2": {
+        "title": "Tafuta bidhaa zako",
+        "description": "Vinjari katalogi, tafuta unachohitaji, na ongeza bidhaa kwenye kikapu.",
+        "linkText": "Vinjari bidhaa"
+      },
+      "step3": {
+        "title": "Weka oda yako",
+        "description": "Kamilisha malipo na fuatilia hali ya oda yako kutoka kwenye akaunti yako.",
+        "linkText": "Tazama oda"
+      }
+    },
+    "why": {
+      "eyebrow": "Kwa nini Hualink",
+      "title": "Njia rahisi ya kununua elektroniki",
+      "subtitle": "Hualink Distribution huleta kuvinjari bidhaa, kuagiza, na msaada wa akaunti mahali pamoja.",
+      "point1": {
+        "title": "Vinjari mahali pamoja",
+        "description": "Pata elektroniki na vifaa vya nyumbani kutoka katalogi ya Hualink kwenye tovuti moja."
+      },
+      "point2": {
+        "title": "Kikapu na malipo rahisi",
+        "description": "Ongeza bidhaa kwenye kikapu chako na weka oda ukiwa tayari."
+      },
+      "point3": {
+        "title": "Ufuatiliaji wa oda",
+        "description": "Ingia ili kuona oda zako na kuangalia hali yake kutoka kwenye akaunti yako."
+      },
+      "point4": {
+        "title": "Msaada unapouhitaji",
+        "description": "Tumia kurasa za msaada kuwasiliana na Hualink kwa usaidizi."
+      }
+    },
+    "supplierBanner": {
+      "title": "Unatafuta elektroniki kwa wingi?",
+      "description": "Vinjari katalogi yetu au wasiliana nasi kwa msaada wa kupata bidhaa sahihi kwa oda yako.",
+      "cta": "Vinjari bidhaa"
+    },
+    "faq": {
+      "eyebrow": "Maswali",
+      "title": "Maswali yanayoulizwa mara kwa mara",
+      "q1": "Ninawezaje kuweka oda?",
+      "a1": "Vinjari bidhaa, ongeza kwenye kikapu, kisha ingia au fungua akaunti ili kukamilisha malipo.",
+      "q2": "Je, nahitaji akaunti?",
+      "a2": "Unaweza kuvinjari bidhaa bila akaunti. Unahitaji akaunti ili kuweka na kufuatilia oda.",
+      "q3": "Ninawezaje kufuatilia oda yangu?",
+      "a3": "Baada ya kuweka oda, ingia na ufungue ukurasa wa Oda ili kuona hali ya oda yako.",
+      "q4": "Ninawezaje kuwasiliana na Hualink?",
+      "a4": "Tumia ukurasa wa Kituo cha Msaada kwenye tovuti kupata msaada na maelezo ya mawasiliano."
+    }
   },
   "quickCards": {
     "frequentlySearched": {

@@ -1,190 +1,207 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, ShoppingCart, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Filter, Grid, LayoutGrid } from 'lucide-react';
-import ProductCard, { ViewToggle } from './ProductCard';
-import { ProductQuickView } from './ProductModal';
-import { PRODUCTS, GRID_FILTERS } from './productsData';
+import { productsCatalog } from '../data/productsCatalog';
+import { useCart } from '../context/CartContext';
+import { getLocalizedProductName } from '../utils/productI18n';
 
-/**
- * Translation key for every shelf chip.
- *
- * The catalogue stores the raw English shelf label, so the visible text is
- * resolved through the shared `categories.*` dictionary instead.
- */
-const FILTER_LABEL_KEYS = {
-  all: 'categories.allCategories',
-  'chargers-cables': 'categories.chargersCables',
-  audio: 'categories.audioSound',
-  accessories: 'categories.accessories',
-  smartphones: 'categories.smartphones',
-  'home-appliances': 'categories.homeAppliances',
-};
+function getRows(products) {
+  const appliances = products.filter((p) => p.categorySlug === 'home-appliances');
+  const electronics = products.filter((p) => p.categorySlug !== 'home-appliances');
+  const rows = [];
+  if (electronics.length > 0) rows.push({ id: 'electronics', titleKey: 'landing.trendingElectronics', fallback: 'Trending in Electronics', products: electronics });
+  if (appliances.length > 0) rows.push({ id: 'home-appliances', titleKey: 'landing.trendingHomeAppliances', fallback: 'Trending in Home Appliances', products: appliances });
+  return rows;
+}
 
-export default function ProductGrid({ onInquiry }) {
-  // Every heading, chip and button follows the active language.
+function ProductTile({ product }) {
+  const { t, i18n } = useTranslation();
+  const { addToCart, openCart } = useCart();
+  const [added, setAdded] = useState(false);
+  const timer = useRef(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const handleAdd = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product, 1);
+    openCart();
+    setAdded(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), 1200);
+  };
+
+  const name = getLocalizedProductName(product, i18n.language) || t('product.productFallback', { defaultValue: 'Product' });
+  const price = product.price || t('product.priceOnRequest', { defaultValue: 'Price on request' });
+  const image = product.image || product.thumbnails?.[0] || '';
+
+  return (
+    <div className="group bg-white rounded-[4px] flex flex-col h-full min-h-[413px] shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
+      <Link to={`/product/${product.id}`} className="block px-[9px] pt-[9px]" aria-label={name}>
+        <div className="w-full max-w-[250px] h-[240px] mx-auto bg-white flex items-center justify-center overflow-hidden">
+          {image ? (
+            <img
+              src={image}
+              alt={name}
+              loading="lazy"
+              className="w-full h-full object-contain"
+            />
+          ) : (
+            <div className="w-full h-full bg-[#F5F5F5]" aria-hidden="true" />
+          )}
+        </div>
+      </Link>
+
+      <div className="px-[19px] pb-4 pt-5 flex flex-col flex-1 items-start text-left">
+        <Link to={`/product/${product.id}`} className="block w-full">
+          <h3 className="text-[16px] font-normal text-[#555] leading-[20px] h-[40px] overflow-hidden [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical]">
+            {name}
+          </h3>
+        </Link>
+
+        <p className="mt-3 text-[18px] font-bold text-[#111] leading-none">{price}</p>
+
+        {/* Old price / rating / discount badge intentionally hidden until confirmed. */}
+
+        <div className="mt-auto pt-4">
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold px-4 py-2.5 rounded-[4px] transition-all cursor-pointer sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto sm:focus-visible:opacity-100 sm:focus-visible:pointer-events-auto"
+            aria-label={t('product.addToCart', { defaultValue: 'Add to cart' })}
+          >
+            {added ? <Check size={14} /> : <ShoppingCart size={14} />}
+            <span>{added ? t('product.added', { defaultValue: 'Added' }) : t('product.addToCart', { defaultValue: 'Add to cart' })}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProductRow({ title, products }) {
   const { t } = useTranslation();
+  const scrollerRef = useRef(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
 
-  const [viewMode, setViewMode] = useState('grid');
-  const [searchParams, setSearchParams] = useSearchParams();
+  const update = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setCanLeft(el.scrollLeft > 4);
+    setCanRight(el.scrollLeft < max - 4);
+  };
+
+  useEffect(() => {
+    update();
+    const el = scrollerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      ro.disconnect();
+      el.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [products.length]);
+
+  const scrollByCards = (dir) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const amount = Math.max(el.clientWidth * 0.85, 280);
+    el.scrollBy({ left: dir * amount, behavior: 'smooth' });
+  };
+
+  return (
+    <section className="space-y-4">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-[22px] font-bold text-[#555] leading-tight">{title}</h2>
+      </div>
+
+      <div className="relative">
+        {canLeft && (
+          <button
+            type="button"
+            onClick={() => scrollByCards(-1)}
+            aria-label={t('common.previous', { defaultValue: 'Previous' })}
+            className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 w-[37px] h-[37px] rounded-full bg-[#E9E9E9] text-[#666] hover:bg-[#dcdcdc] items-center justify-center cursor-pointer shadow-sm"
+          >
+            <ChevronLeft size={18} />
+          </button>
+        )}
+        {canRight && (
+          <button
+            type="button"
+            onClick={() => scrollByCards(1)}
+            aria-label={t('common.next', { defaultValue: 'Next' })}
+            className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 w-[37px] h-[37px] rounded-full bg-[#E9E9E9] text-[#666] hover:bg-[#dcdcdc] items-center justify-center cursor-pointer shadow-sm"
+          >
+            <ChevronRight size={18} />
+          </button>
+        )}
+
+        <div
+          ref={scrollerRef}
+          className="flex gap-[16px] sm:gap-[19px] overflow-x-auto no-scrollbar scroll-smooth pb-1"
+          style={{ scrollSnapType: 'x proximity' }}
+        >
+          {products.map((product) => (
+            <div
+              key={product.id}
+              className="shrink-0 snap-start w-[calc((100%-16px)/2)] sm:w-[calc((100%-38px)/3)] lg:w-[calc((100%-95px)/6)]"
+            >
+              <ProductTile product={product} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function ProductGrid() {
+  const { t } = useTranslation();
   const location = useLocation();
-  const [wishlist, setWishlist] = useState(() => new Set());
-  const [quickView, setQuickView] = useState(null);
-  const [feedbackId, setFeedbackId] = useState(null);
-  const feedbackTimer = useRef(null);
-
-  // The category is driven by the URL (?category=audio) so the showcase cards
-  // and the product breadcrumb can deep link into a shelf and the state stays
-  // shareable. An unknown slug falls back to the full catalogue.
+  const [searchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
-  const filter = GRID_FILTERS.some((f) => f.id === categoryParam) ? categoryParam : 'all';
 
-  // Localised label of the shelf that is currently on screen.
-  const filterLabel = (id) => t(FILTER_LABEL_KEYS[id] || 'categories.allCategories');
+  const products = useMemo(() => {
+    const list = Array.isArray(productsCatalog) ? [...productsCatalog] : [];
+    if (categoryParam) return list.filter((p) => p.categorySlug === categoryParam);
+    return list;
+  }, [categoryParam]);
 
-  // Deep links such as /?category=audio#featured scroll down to the grid.
   useEffect(() => {
     if (!location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [location.hash, categoryParam]);
 
-  const handleFilterChange = (id) => {
-    setSearchParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        if (id === 'all') next.delete('category');
-        else next.set('category', id);
-        return next;
-      },
-      { replace: true }
-    );
-  };
-
-  const filteredProducts = useMemo(() => {
-    if (filter === 'all') return PRODUCTS;
-    return PRODUCTS.filter((product) => product.categorySlug === filter);
-  }, [filter]);
-
-  const toggleWishlist = (product) => {
-    setWishlist((current) => {
-      const next = new Set(current);
-      if (next.has(product.id)) {
-        next.delete(product.id);
-      } else {
-        next.add(product.id);
-      }
-      return next;
-    });
-  };
-
-  // Inquiry items are routed to the sales desk; every other product is added
-  // to the shared cart by the card / quick view themselves.
-  const handleAction = (product) => {
-    if (product.action !== 'inquiry') return;
-
-    onInquiry?.(product);
-
-    setFeedbackId(product.id);
-    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
-    feedbackTimer.current = setTimeout(() => setFeedbackId(null), 1500);
-  };
+  const rows = useMemo(() => {
+    if (categoryParam) {
+      const name = products[0]?.category || 'Products';
+      return products.length ? [{ id: categoryParam, title: name, products }] : [];
+    }
+    return getRows(products).map((r) => ({ ...r, title: t(r.titleKey, { defaultValue: r.fallback }) }));
+  }, [products, categoryParam, t]);
 
   return (
-    <section id="featured" className="bg-white min-h-screen py-12 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="mb-12 border-b border-gray-200 pb-6 mt-12">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="flex flex-col">
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-                {t('common.marketplace')}
-              </h1>
-              <p className="text-sm text-gray-600 mt-2">
-                {t('catalog.subtitle')}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <ViewToggle viewMode={viewMode} onChange={setViewMode} />
-
-              <div className="relative">
-                <button
-                  onClick={() => {
-                    // Cycle through the available category chips so the button
-                    // always lands on a shelf that actually holds products.
-                    const index = GRID_FILTERS.findIndex((f) => f.id === filter);
-                    const next = GRID_FILTERS[(index + 1) % GRID_FILTERS.length];
-                    handleFilterChange(next.id);
-                  }}
-                  className="flex items-center gap-2 bg-white border border-gray-300 text-xs font-medium text-gray-700 px-3 py-2 rounded-sm cursor-pointer hover:bg-gray-50 transition-colors shadow-sm"
-                >
-                  <Filter size={14} className="text-gray-500" />
-                  <span>{filterLabel(filter)}</span>
-                </button>
-              </div>
-
-              <Link
-                to="/shop"
-                className="text-xs font-bold text-[#E50914] hover:text-[#C0040F] transition-colors"
-              >
-                {t('common.viewAll')}
-                <Grid size={12} className="ml-0.5" />
-              </Link>
-            </div>
+    <section className="bg-[#F4F4F4]" id="featured">
+      <div className="max-w-[1700px] mx-auto px-4 sm:px-6 pt-6 space-y-8 sm:space-y-10 scroll-mt-28">
+        {rows.map((row) => (
+          <ProductRow key={row.id} title={row.title} products={row.products} />
+        ))}
+        {rows.length === 0 && (
+          <div className="bg-white rounded-[4px] p-8 text-center text-sm text-gray-600 shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
+            {t('common.noProducts', { defaultValue: 'No products found in this category.' })}
           </div>
-
-          <div className="mt-6 mb-6 lg:mt-0 lg:mb-0">
-            <h2 className="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
-              <LayoutGrid size={18} className="text-[#E50914]" />
-              <span>{t('shop.categories')}</span>
-            </h2>
-
-            <div className="flex flex-wrap gap-2">
-              {GRID_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  onClick={() => handleFilterChange(f.id)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors border cursor-pointer ${
-                    filter === f.id
-                      ? 'bg-[#E50914] text-white border-[#E50914]'
-                      : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:text-[#E50914] hover:border-[#E50914]'
-                  }`}
-                >
-                  {filterLabel(f.id)}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div
-          className={
-            viewMode === 'grid'
-              ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4'
-              : 'grid grid-cols-1 gap-4'
-          }
-        >
-          {filteredProducts.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              index={index}
-              product={product}
-              layout={viewMode}
-              isWishlisted={wishlist.has(product.id)}
-              onToggleWishlist={toggleWishlist}
-              onQuickView={setQuickView}
-              onAction={handleAction}
-              actionState={feedbackId === product.id ? 'done' : null}
-            />
-          ))}
-        </div>
+        )}
       </div>
-
-      <ProductQuickView
-        product={quickView}
-        onClose={() => setQuickView(null)}
-        onAction={handleAction}
-      />
     </section>
   );
 }

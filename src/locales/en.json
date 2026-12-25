@@ -87,7 +87,9 @@
     "liveSupportBranch": "Live Support & Branch Inquiries",
     "branchServiceDesk": "Branch & Service Communications Desk",
     "branchServiceDeskBody": "Inquire about depot inventory, services, and active branch operations in real time.",
-    "notFoundTitle": "404 - Page Not Found"
+    "notFoundTitle": "404 - Page Not Found",
+    "noProducts": "No products found in this category.",
+    "previous": "Previous"
   },
   "auth": {
     "signInOrCreateAccount": "Sign in or create account",
@@ -158,7 +160,8 @@
     "emailAddress": "info@hualink.co.tz",
     "aboutDesc": "Redefining direct product distribution through quality-checked stock, verified inventory management, and a unified regional supply network.",
     "copyright": "All rights reserved. © 2026 HUALINK DISTRIBUTION.",
-    "brandTag": "DISTRIBUTION"
+    "brandTag": "DISTRIBUTION",
+    "helpCenter": "Help Center"
   },
   "hero": {
     "slide1": {
@@ -292,7 +295,70 @@
     "consumerElectronics": "Consumer Electronics",
     "more": "More",
     "appDownload": "Download App",
-    "freeDelivery": "Free regional delivery on verified bulk electronics and smartphone orders."
+    "freeDelivery": "Free regional delivery on verified bulk electronics and smartphone orders.",
+    "heroHeadline": "Wholesale electronics, delivered across Tanzania",
+    "heroSubheadline": "Browse electronics and home appliances from Hualink Distribution.",
+    "browseCategories": "Browse categories",
+    "trendingElectronics": "Trending in Electronics",
+    "trendingHomeAppliances": "Trending in Home Appliances",
+    "howItWorksEyebrow": "How it works",
+    "howItWorksTitle": "Order in three simple steps",
+    "howItWorksSubtitle": "From browsing to checkout, everything happens in one place.",
+    "steps": {
+      "step1": {
+        "title": "Create an account",
+        "description": "Sign in or create an account to place orders and see your order history.",
+        "linkText": "Create account"
+      },
+      "step2": {
+        "title": "Find your products",
+        "description": "Browse the catalog, search for what you need, and add items to your cart.",
+        "linkText": "Browse products"
+      },
+      "step3": {
+        "title": "Place your order",
+        "description": "Complete checkout and follow your order status from your account.",
+        "linkText": "View orders"
+      }
+    },
+    "why": {
+      "eyebrow": "Why Hualink",
+      "title": "A simpler way to buy electronics",
+      "subtitle": "Hualink Distribution brings product browsing, ordering, and account support together in one place.",
+      "point1": {
+        "title": "Browse in one place",
+        "description": "Find electronics and home appliances from the Hualink catalog on one website."
+      },
+      "point2": {
+        "title": "Simple cart and checkout",
+        "description": "Add products to your cart and place your order when you are ready."
+      },
+      "point3": {
+        "title": "Order tracking",
+        "description": "Sign in to view your orders and check their status from your account."
+      },
+      "point4": {
+        "title": "Help when you need it",
+        "description": "Use the help pages to reach Hualink for support."
+      }
+    },
+    "supplierBanner": {
+      "title": "Looking for electronics in bulk?",
+      "description": "Browse our catalog or contact us for help finding the right products for your order.",
+      "cta": "Browse products"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions",
+      "q1": "How do I place an order?",
+      "a1": "Browse the products, add items to your cart, then sign in or create an account to complete checkout.",
+      "q2": "Do I need an account?",
+      "a2": "You can browse products without an account. You need an account to place and track orders.",
+      "q3": "How can I track my order?",
+      "a3": "After placing an order, sign in and open the Orders page to see your order status.",
+      "q4": "How can I contact Hualink?",
+      "a4": "Use the Help Center page from the website for support and contact details."
+    }
   },
   "quickCards": {
     "frequentlySearched": {

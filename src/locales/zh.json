@@ -72,7 +72,7 @@
     "edit": "编辑",
     "retry": "重试",
     "back": "返回",
-    "next": "下一步",
+    "next": "下一页",
     "submit": "提交",
     "yes": "是",
     "no": "否",
@@ -87,7 +87,9 @@
     "liveSupportBranch": "实时支持与分支咨询",
     "branchServiceDesk": "分支与服务沟通中心",
     "branchServiceDeskBody": "实时咨询仓库库存、服务以及各分部的运营情况。",
-    "notFoundTitle": "404 - 页面未找到"
+    "notFoundTitle": "404 - 页面未找到",
+    "noProducts": "此类别中未找到产品。",
+    "previous": "上一页"
   },
   "auth": {
     "signInOrCreateAccount": "登录 or 创建账户",
@@ -158,7 +160,8 @@
     "emailAddress": "info@hualink.co.tz",
     "aboutDesc": "通过经质检的库存、经过验证的库存管理和统一的区域供应网络，重新定义直接产品分销。",
     "copyright": "版权所有 © 2026 HUALINK DISTRIBUTION。",
-    "brandTag": "分销"
+    "brandTag": "分销",
+    "helpCenter": "帮助中心"
   },
   "hero": {
     "slide1": {
@@ -292,7 +295,70 @@
     "consumerElectronics": "消费电子",
     "more": "更多",
     "appDownload": "下载应用",
-    "freeDelivery": "合格批量电子产品和智能手机订单的免费区域配送。"
+    "freeDelivery": "合格批量电子产品和智能手机订单的免费区域配送。",
+    "heroHeadline": "批发电子产品，配送至坦桑尼亚各地",
+    "heroSubheadline": "浏览 Hualink Distribution 的电子产品和家用电器。",
+    "browseCategories": "浏览分类",
+    "trendingElectronics": "热门电子产品",
+    "trendingHomeAppliances": "热门家用电器",
+    "howItWorksEyebrow": "如何使用",
+    "howItWorksTitle": "三步轻松下单",
+    "howItWorksSubtitle": "从浏览到结账，一切都在同一个地方完成。",
+    "steps": {
+      "step1": {
+        "title": "创建账户",
+        "description": "登录或创建账户以便下单并查看订单历史。",
+        "linkText": "创建账户"
+      },
+      "step2": {
+        "title": "查找产品",
+        "description": "浏览目录，搜索所需商品，并将其加入购物车。",
+        "linkText": "浏览产品"
+      },
+      "step3": {
+        "title": "提交订单",
+        "description": "完成结账，并在账户中查看订单状态。",
+        "linkText": "查看订单"
+      }
+    },
+    "why": {
+      "eyebrow": "为什么选择 Hualink",
+      "title": "更简单的电子产品购买方式",
+      "subtitle": "Hualink Distribution 将产品浏览、下单和账户支持集中在一个平台。",
+      "point1": {
+        "title": "一站式浏览",
+        "description": "在一个网站上查找 Hualink 目录中的电子产品和家用电器。"
+      },
+      "point2": {
+        "title": "简单的购物车和结账",
+        "description": "将产品加入购物车，准备好后即可下单。"
+      },
+      "point3": {
+        "title": "订单跟踪",
+        "description": "登录后可在账户中查看订单和订单状态。"
+      },
+      "point4": {
+        "title": "需要时获得帮助",
+        "description": "使用帮助页面联系 Hualink 获取支持。"
+      }
+    },
+    "supplierBanner": {
+      "title": "需要批量采购电子产品？",
+      "description": "浏览我们的目录，或联系我们帮助您找到适合订单的产品。",
+      "cta": "浏览产品"
+    },
+    "faq": {
+      "eyebrow": "常见问题",
+      "title": "常见问题解答",
+      "q1": "如何下单？",
+      "a1": "浏览产品并加入购物车，然后登录或创建账户完成结账。",
+      "q2": "我需要账户吗？",
+      "a2": "您可以在没有账户的情况下浏览产品。下单和跟踪订单需要账户。",
+      "q3": "如何跟踪我的订单？",
+      "a3": "下单后，登录并打开订单页面即可查看订单状态。",
+      "q4": "如何联系 Hualink？",
+      "a4": "请使用网站上的帮助中心页面获取支持和联系方式。"
+    }
   },
   "quickCards": {
     "frequentlySearched": {

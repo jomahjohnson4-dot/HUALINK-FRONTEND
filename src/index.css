@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  /* Hualink brand palette */
-  --color-brand-red: #E50914;
-  --color-brand-red-dark: #b90c0e;
+  /* Hualink brand palette (shared tokens) */
+  --color-brand-red: #E3101A;
+  --color-brand-red-dark: #B90C14;
   --color-brand-red-light: #FF2A3B;
+  --color-navy: #0A0F1F;
   --color-charcoal: #111111;
   --color-bg-body: #F5F5F5;
+  --color-surface: #FFFFFF;
 }
 
 /* Hide scrollbars while keeping the element scrollable (chips, carousels). */

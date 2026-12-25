@@ -87,7 +87,9 @@
     "liveSupportBranch": "Assistance en direct et demandes de succursale",
     "branchServiceDesk": "Guichet de communication succursales et services",
     "branchServiceDeskBody": "Interrogez les stocks des dépôts, les services et l'activité des succursales en temps réel.",
-    "notFoundTitle": "404 - Page introuvable"
+    "notFoundTitle": "404 - Page introuvable",
+    "noProducts": "Aucun produit trouvé dans cette catégorie.",
+    "previous": "Précédent"
   },
   "auth": {
     "signInOrCreateAccount": "Connectez-vous ou créez un compte",
@@ -158,7 +160,8 @@
     "emailAddress": "info@hualink.co.tz",
     "aboutDesc": "Redéfinir la distribution directe grâce à un stock contrôlé, une gestion de l'inventaire vérifiée et un réseau d'approvisionnement régional unifié.",
     "copyright": "Tous droits réservés. © 2026 HUALINK DISTRIBUTION.",
-    "brandTag": "DISTRIBUTION"
+    "brandTag": "DISTRIBUTION",
+    "helpCenter": "Centre d'aide"
   },
   "hero": {
     "slide1": {
@@ -292,7 +295,70 @@
     "consumerElectronics": "Électronique grand public",
     "more": "Plus",
     "appDownload": "Télécharger l'application",
-    "freeDelivery": "Livraison régionale gratuite sur les commandes groupées vérifiées d'électroniques et de smartphones."
+    "freeDelivery": "Livraison régionale gratuite sur les commandes groupées vérifiées d'électroniques et de smartphones.",
+    "heroHeadline": "Électronique en gros, livrée dans toute la Tanzanie",
+    "heroSubheadline": "Parcourez les produits électroniques et électroménagers de Hualink Distribution.",
+    "browseCategories": "Parcourir les catégories",
+    "trendingElectronics": "Tendances en électronique",
+    "trendingHomeAppliances": "Tendances en électroménager",
+    "howItWorksEyebrow": "Comment ça marche",
+    "howItWorksTitle": "Commandez en trois étapes simples",
+    "howItWorksSubtitle": "De la recherche au paiement, tout se fait au même endroit.",
+    "steps": {
+      "step1": {
+        "title": "Créer un compte",
+        "description": "Connectez-vous ou créez un compte pour passer des commandes et voir votre historique.",
+        "linkText": "Créer un compte"
+      },
+      "step2": {
+        "title": "Trouvez vos produits",
+        "description": "Parcourez le catalogue, recherchez ce dont vous avez besoin et ajoutez des articles au panier.",
+        "linkText": "Parcourir les produits"
+      },
+      "step3": {
+        "title": "Passez votre commande",
+        "description": "Finalisez le paiement et suivez l'état de votre commande depuis votre compte.",
+        "linkText": "Voir les commandes"
+      }
+    },
+    "why": {
+      "eyebrow": "Pourquoi Hualink",
+      "title": "Une façon plus simple d'acheter de l'électronique",
+      "subtitle": "Hualink Distribution réunit la recherche de produits, la commande et l'assistance au même endroit.",
+      "point1": {
+        "title": "Tout au même endroit",
+        "description": "Trouvez des produits électroniques et électroménagers du catalogue Hualink sur un seul site."
+      },
+      "point2": {
+        "title": "Panier et paiement simples",
+        "description": "Ajoutez des produits à votre panier et passez commande quand vous êtes prêt."
+      },
+      "point3": {
+        "title": "Suivi des commandes",
+        "description": "Connectez-vous pour voir vos commandes et vérifier leur statut depuis votre compte."
+      },
+      "point4": {
+        "title": "De l'aide quand il faut",
+        "description": "Utilisez les pages d'aide pour contacter Hualink et obtenir de l'assistance."
+      }
+    },
+    "supplierBanner": {
+      "title": "Vous cherchez de l'électronique en gros ?",
+      "description": "Parcourez notre catalogue ou contactez-nous pour trouver les bons produits pour votre commande.",
+      "cta": "Parcourir les produits"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions fréquentes",
+      "q1": "Comment passer une commande ?",
+      "a1": "Parcourez les produits, ajoutez-les au panier, puis connectez-vous ou créez un compte pour finaliser le paiement.",
+      "q2": "Ai-je besoin d'un compte ?",
+      "a2": "Vous pouvez parcourir les produits sans compte. Un compte est nécessaire pour commander et suivre vos commandes.",
+      "q3": "Comment suivre ma commande ?",
+      "a3": "Après avoir passé commande, connectez-vous et ouvrez la page Commandes pour voir l'état de votre commande.",
+      "q4": "Comment contacter Hualink ?",
+      "a4": "Utilisez la page Centre d'aide du site pour obtenir de l'aide et les coordonnées de contact."
+    }
   },
   "quickCards": {
     "frequentlySearched": {

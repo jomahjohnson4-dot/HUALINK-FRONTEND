@@ -21,6 +21,7 @@ import PaymentModal from '../components/modals/PaymentModal';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { getLocalizedProductName, getLocalizedProductDescription } from '../utils/productI18n';
 import {
   createOrderService,
   initiatePaymentService,
@@ -67,7 +68,7 @@ export default function ProductDetails() {
   const catalogProduct = getCatalogProduct(id);
   const { user, isAuthenticated } = useAuth();
   const { addToCart, openCart } = useCart();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [apiState, setApiState] = useState({ id: null, product: null, checked: false });
   const [quantity, setQuantity] = useState(1);
@@ -301,7 +302,7 @@ export default function ProductDetails() {
   const breadcrumbItems = [
     { label: t('productDetail.home'), to: '/' },
     { label: product.category, to: `/?category=${encodeURIComponent(product.categorySlug)}` },
-    { label: product.name, to: null },
+    { label: getLocalizedProductName(product, i18n.language) || product.name, to: null },
   ];
 
   // Adds the product to the shared cart and opens the drawer so the updated
@@ -347,7 +348,7 @@ export default function ProductDetails() {
                 key={thumb}
                 type="button"
                 onClick={() => setActiveImage(i)}
-                aria-label={t('productDetail.viewImage', { index: i + 1, name: product.name })}
+                aria-label={t('productDetail.viewImage', { index: i + 1, name: getLocalizedProductName(product, i18n.language) || product.name })}
                 className={`w-16 h-16 cursor-pointer transition-all ${
                   activeImage === i
                     ? 'border-2 border-[#E50914] rounded-lg p-0.5'
@@ -356,7 +357,7 @@ export default function ProductDetails() {
               >
                 <img
                   src={thumb}
-                  alt={t('productDetail.imageAlt', { name: product.name, index: i + 1 })}
+                  alt={t('productDetail.imageAlt', { name: getLocalizedProductName(product, i18n.language) || product.name, index: i + 1 })}
                   className="w-full h-full object-contain"
                 />
               </button>
@@ -369,7 +370,7 @@ export default function ProductDetails() {
           <div className="w-full flex items-center justify-center p-2 min-h-[240px] sm:min-h-[340px] lg:min-h-[460px] border-0 shadow-none bg-transparent">
             <img
               src={gallery[activeImage] || product.image}
-              alt={product.name}
+              alt={getLocalizedProductName(product, i18n.language) || product.name}
               className="max-h-[300px] sm:max-h-[380px] lg:max-h-[450px] max-w-full w-auto object-contain transition-all duration-300 hover:scale-105"
             />
           </div>
@@ -382,7 +383,7 @@ export default function ProductDetails() {
                   key={thumb}
                   type="button"
                   onClick={() => setActiveImage(i)}
-                  aria-label={t('productDetail.viewImage', { index: i + 1, name: product.name })}
+                  aria-label={t('productDetail.viewImage', { index: i + 1, name: getLocalizedProductName(product, i18n.language) || product.name })}
                   className={`w-16 h-16 shrink-0 cursor-pointer transition-all ${
                     activeImage === i
                       ? 'border-2 border-[#E50914] rounded-lg p-0.5'
@@ -406,7 +407,7 @@ export default function ProductDetails() {
 
           {/* Title */}
           <h1 className="text-2xl sm:text-3xl font-black text-gray-900 leading-tight mb-3">
-            {product.name}
+            {getLocalizedProductName(product, i18n.language) || product.name}
           </h1>
 
           {/* Rating & Model */}

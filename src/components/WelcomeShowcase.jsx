@@ -1,179 +1,103 @@
+import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import {
-  Plug,
-  Headphones,
-  Smartphone,
-  Zap,
-  Camera,
-  Target,
-  Trophy,
-  Sparkles,
-  ChevronRight,
-} from 'lucide-react';
+import { productsCatalog } from '../data/productsCatalog';
 
-/**
- * Welcome showcase section of the home page.
- *
- * The section is built from three parts:
- *   1. A welcome bar with the three primary Hualink actions (quotation,
- *      ranking and fast customization).
- *   2. A "categories for you" panel that deep links into the marketplace
- *      catalogue pre-filtered on the matching category slug.
- *   3. Three high-impact showcase cards that promote the most browsed,
- *      searched and best selling shelves.
- *
- * Every image URL below was verified to return HTTP 200 and visually checked
- * to depict the product it belongs to.
- */
-const HUALINK_CATEGORIES = [
-  { name: 'Chargers & Cables', icon: Plug, link: '/?category=chargers-cables' },
-  { name: 'Audio & Sound', icon: Headphones, link: '/?category=audio' },
-  { name: 'Smartphones & Watches', icon: Smartphone, link: '/?category=smartphones' },
-  { name: 'Home Appliances', icon: Zap, link: '/?category=home-appliances' },
-  { name: 'Photo & Video Gear', icon: Camera, link: '/shop' },
+const CATEGORY_TILES = [
+  { slug: 'smartphones', labelKey: 'categories.smartphones' },
+  { slug: 'audio', labelKey: 'categories.audioSound' },
+  { slug: 'chargers-cables', labelKey: 'categories.chargersCables' },
+  { slug: 'accessories', labelKey: 'categories.accessories' },
+  { slug: 'home-appliances', labelKey: 'categories.homeAppliances' },
 ];
 
-const SHOWCASE_CARDS = [
-  {
-    titleKey: 'landing.browsingHistory',
-    tag: 'Smartphones & Audio',
-    price: 'TSh 1,250,000',
-    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80',
-    link: '/?category=smartphones#featured',
-  },
-  {
-    titleKey: 'landing.frequentlySearched',
-    tag: 'Audio & Sound (JBL & AirPods)',
-    price: 'TSh 55,000',
-    image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=800&q=80',
-    link: '/?category=audio#featured',
-  },
-  {
-    titleKey: 'landing.trendingProducts',
-    tag: 'Kettles, Pasi & Humidifiers',
-    price: 'TSh 45,000',
-    image:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Philips_steam_iron_model_HD_1256_A.jpg/960px-Philips_steam_iron_model_HD_1256_A.jpg',
-    link: '/?category=home-appliances#featured',
-  },
-];
-
-const PRIMARY_ACTIONS = [
-  { key: 'landing.requestQuote', icon: Target, to: '/rfq' },
-  { key: 'landing.topRanking', icon: Trophy, to: '/top-ranking' },
-  { key: 'landing.fastCustomization', icon: Zap, to: '/customization' },
-];
+function imageForCategory(slug) {
+  const match = productsCatalog.find((p) => p.categorySlug === slug && p.image);
+  return match?.image || '';
+}
 
 export default function WelcomeShowcase() {
   const { t } = useTranslation();
+  const scrollerRef = useRef(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
+
+  const tiles = CATEGORY_TILES.filter((c) => productsCatalog.some((p) => p.categorySlug === c.slug));
+
+  const update = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setCanLeft(el.scrollLeft > 4);
+    setCanRight(el.scrollLeft < max - 4);
+  };
+
+  useEffect(() => {
+    update();
+    const el = scrollerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      ro.disconnect();
+      el.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [tiles.length]);
+
+  const scroll = (dir) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.7, 220), behavior: 'smooth' });
+  };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-6">
-      {/* Welcome Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-gray-200 rounded-2xl p-5 shadow-sm mb-6">
-        <div>
-          <h1 className="text-2xl font-black text-gray-900 tracking-tight">
-            {t('landing.welcomeText')}
-          </h1>
-          <p className="text-xs font-semibold text-gray-500 mt-0.5">
-            {t('landing.welcomeSubtitle')}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-bold text-gray-700">
-          {PRIMARY_ACTIONS.map((action, idx) => {
-            const Icon = action.icon;
-            return (
-              <span key={action.key} className="flex items-center gap-3 sm:gap-4">
-                {idx > 0 ? <span className="text-gray-300">|</span> : null}
-                <Link
-                  to={action.to}
-                  className="flex items-center gap-1.5 hover:text-[#E50914] transition-colors"
-                >
-                  <Icon size={14} className="text-[#E50914]" />
-                  <span>{t(action.key)}</span>
-                </Link>
-              </span>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Grid: Hualink Categories + Borderless Showcase Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-        {/* Left Column: Hualink Categories */}
-        <div className="md:col-span-3 bg-white border border-gray-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <h2 className="text-xs font-black text-gray-400 tracking-wider uppercase mb-4">
-              {t('common.categoriesForYou')}
+    <section className="bg-[#F4F4F4]" aria-labelledby="category-row-heading">
+      <div className="max-w-[1700px] mx-auto px-4 sm:px-6 pt-5">
+        <div className="bg-white rounded-[4px] border border-gray-200">
+          <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 border-b border-gray-100">
+            <h2 id="category-row-heading" className="text-[20px] sm:text-[22px] font-bold text-[#555]">
+              {t('landing.browseCategories', { defaultValue: 'Browse categories' })}
             </h2>
-            <ul className="space-y-3">
-              {HUALINK_CATEGORIES.map((cat) => {
-                const Icon = cat.icon;
-                return (
-                  <li key={cat.name}>
-                    <Link
-                      to={cat.link}
-                      className="flex items-center justify-between text-xs font-extrabold text-gray-800 hover:text-[#E50914] cursor-pointer group transition-colors"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Icon size={16} className="text-gray-400 group-hover:text-[#E50914] transition-colors" />
-                        <span>{cat.name}</span>
-                      </span>
-                      <ChevronRight
-                        size={14}
-                        className="text-gray-400 group-hover:translate-x-1 transition-transform"
-                      />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="hidden sm:flex items-center gap-2">
+              {canLeft && (
+                <button type="button" onClick={() => scroll(-1)} aria-label={t('common.previous', { defaultValue: 'Previous' })} className="w-9 h-9 rounded-full bg-[#F0F0F0] text-[#666] hover:bg-[#e6e6e6] flex items-center justify-center cursor-pointer">
+                  <ChevronLeft size={18} />
+                </button>
+              )}
+              {canRight && (
+                <button type="button" onClick={() => scroll(1)} aria-label={t('common.next', { defaultValue: 'Next' })} className="w-9 h-9 rounded-full bg-[#F0F0F0] text-[#666] hover:bg-[#e6e6e6] flex items-center justify-center cursor-pointer">
+                  <ChevronRight size={18} />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="pt-4 border-t border-gray-100 mt-4 text-[11px] text-gray-500 font-semibold flex items-center gap-1.5">
-            <Sparkles size={13} className="text-[#E50914]" />
-            <span>{t('landing.certifiedWholesaleStock')}</span>
+          <div ref={scrollerRef} className="flex overflow-x-auto no-scrollbar">
+            {tiles.map((cat) => {
+              const image = imageForCategory(cat.slug);
+              return (
+                <Link
+                  key={cat.slug}
+                  to={`/?category=${encodeURIComponent(cat.slug)}#featured`}
+                  className="group shrink-0 w-[150px] sm:w-[190px] lg:w-0 lg:flex-1 min-w-[150px] px-4 py-6 text-center hover:bg-[#FAFAFA] transition-colors"
+                >
+                  <div className="w-[140px] h-[140px] sm:w-[170px] sm:h-[170px] lg:w-[180px] lg:h-[180px] mx-auto flex items-center justify-center">
+                    {image ? (
+                      <img src={image} alt={t(cat.labelKey)} loading="lazy" className="max-w-full max-h-full object-contain" />
+                    ) : null}
+                  </div>
+                  <p className="mt-3 text-sm sm:text-[15px] font-medium text-[#444] leading-snug line-clamp-2">
+                    {t(cat.labelKey)}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </div>
-
-        {/* Middle/Right Columns: Showcase Cards with Titles ON TOP & Borderless Full Images */}
-        {SHOWCASE_CARDS.map((card, idx) => (
-          <Link
-            key={card.titleKey}
-            to={card.link}
-            className="md:col-span-3 bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group animate-fade-in-up"
-            style={{ animationDelay: `${idx * 100}ms` }}
-          >
-            {/* Title block sits on top of the card */}
-            <div className="px-4 pt-4 pb-3">
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 block">
-                {t(card.titleKey)}
-              </span>
-              <p className="text-xs font-bold text-gray-700 mt-1">{card.tag}</p>
-            </div>
-
-            {/* Completely borderless image: no frame, no padding, full card width */}
-            <div className="relative w-full flex-1 min-h-[190px] overflow-hidden bg-gray-50">
-              <img
-                src={card.image}
-                alt={card.tag}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-
-            {/* Price row */}
-            <div className="px-4 py-3 flex items-center justify-between border-t border-gray-100">
-              <span className="text-sm font-black text-gray-900">{card.price}</span>
-              <ChevronRight
-                size={16}
-                className="text-gray-300 group-hover:text-[#E50914] transition-colors"
-              />
-            </div>
-          </Link>
-        ))}
       </div>
     </section>
   );

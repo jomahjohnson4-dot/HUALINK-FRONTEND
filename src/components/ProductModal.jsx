@@ -20,6 +20,7 @@ import CheckoutModal from './CheckoutModal';
 import ChatModal from './ChatModal';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
+import { getLocalizedProductName } from '../utils/productI18n';
 
 /**
  * Product details modal.
@@ -38,7 +39,7 @@ export default function ProductModal({
   const navigate = useNavigate();
   const { push } = useToast();
   const { addToCart, openCart } = useCart();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -82,7 +83,7 @@ export default function ProductModal({
     };
   }, [product, onClose]);
 
-  const name = product?.name || product?.title || t('product.product');
+  const name = getLocalizedProductName(product, i18n.language) || product?.name || product?.title || t('product.product');
   const priceLabel = formatPrice(product?.price ?? product?.basePrice);
   const unitPrice = numericPrice(product?.price ?? product?.basePrice);
 
@@ -176,37 +177,20 @@ export default function ProductModal({
                 product={product}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
-              {product.badge ? (
-                <span className="absolute left-2 top-2 z-10 bg-[#0070DC] text-white text-[11px] font-bold px-2 py-0.5 rounded shadow-md">
-                  {product.badge}
-                </span>
-              ) : null}
+              {/* Unconfirmed badge hidden */}
             </div>
 
             <div className="p-5">
               <p className="text-[11px] font-bold text-gray-400 mb-1">{product.category}</p>
               <h3 className="text-lg font-extrabold text-gray-900 leading-snug mb-3">{name}</h3>
 
-              <div className="flex items-baseline gap-2 flex-wrap mb-2">
+              <div className="flex items-baseline gap-2 flex-wrap mb-3">
                 <span className="text-2xl font-black text-red-600 leading-none">
                   {priceLabel}
                 </span>
-                {product.originalPrice ? (
-                  <span className="text-xs text-gray-400 line-through">{product.originalPrice}</span>
-                ) : null}
               </div>
 
               <div className="flex items-center gap-3 flex-wrap mb-4">
-                <RatingStars rating={product.rating} reviews={product.reviews} />
-                <span className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded inline-block font-semibold">
-                  {t('product.moq')}: {product.moq}
-                </span>
-                {product.sold ? (
-                  <span className="text-[11px] text-gray-500 font-semibold flex items-center gap-1">
-                    <MapPin size={11} className="text-gray-400" />
-                    {product.location} · {product.sold}
-                  </span>
-                ) : null}
                 <button
                   type="button"
                   onClick={handleFullDetails}

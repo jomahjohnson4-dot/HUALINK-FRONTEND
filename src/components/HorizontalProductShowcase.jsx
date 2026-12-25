@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { productsCatalog } from '../data/productsCatalog';
+import { getLocalizedProductName } from '../utils/productI18n';
 
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1526738549149-8e07eca6c147?w=600&q=80';
@@ -34,21 +35,10 @@ const CATEGORY_LABEL_KEYS = {
 
 function ShowcaseCard({ product, index }) {
   // Every badge, price label and social proof line follows the active language.
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const name = getLocalizedProductName(product, i18n.language) || product.name;
 
-  // Discount percentage: explicit catalogue value first, otherwise derived
-  // from the price strings ("TSh 25,000" / "TSh 35,000").
-  const currentPrice = Number(String(product.price ?? '').replace(/[^0-9]/g, ''));
-  const originalPrice = Number(String(product.originalPrice ?? '').replace(/[^0-9]/g, ''));
-  const derivedDiscount =
-    currentPrice > 0 && originalPrice > currentPrice
-      ? Math.round((1 - currentPrice / originalPrice) * 100)
-      : 0;
-  const explicitDiscount = Number(product.discount);
-  const discountPercent =
-    Number.isFinite(explicitDiscount) && explicitDiscount > 0
-      ? Math.round(explicitDiscount)
-      : derivedDiscount;
+  // Unconfirmed discounts/ratings/stock/badges hidden until confirmed.
 
   return (
     <div
@@ -67,51 +57,20 @@ function ShowcaseCard({ product, index }) {
           }}
         />
 
-        {/* Badges pinned over the top-left corner of the image */}
-        <div className="absolute top-2 left-2 z-10 flex items-center gap-1 pointer-events-none">
-          {discountPercent > 0 ? (
-            <span className="bg-[#DC2626] text-white text-[11px] font-bold px-2 py-0.5 rounded shadow-md">
-              {t('product.off', { percent: discountPercent })}
-            </span>
-          ) : product.badge ? (
-            <span className="bg-[#0070DC] text-white text-[11px] font-bold px-2 py-0.5 rounded shadow-md">
-              {product.badge}
-            </span>
-          ) : null}
-
-          <span className="bg-emerald-600 text-white text-[10px] font-semibold px-1.5 py-0.5 rounded shadow-md">
-            {t('shop.localStock')}
-          </span>
-        </div>
+        {/* Unconfirmed badges/stock hidden */}
       </div>
 
       {/* Card content below the image */}
       <div className="flex-1 flex flex-col justify-between p-3">
         <h3 className="text-sm font-medium text-gray-800 line-clamp-2 leading-snug group-hover:text-red-600 transition-colors">
-          {product.name}
+          {name}
         </h3>
 
         <div className="mt-2">
           <div className="flex items-baseline gap-1.5 flex-wrap">
-            <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
-              {t('shop.from')}
-            </span>
             <span className="text-base font-bold text-red-600">{product.price}</span>
-            {product.originalPrice && (
-              <span className="text-xs text-gray-400 line-through">{product.originalPrice}</span>
-            )}
           </div>
-
-          {/* Star rating + sold count */}
-          <div className="flex items-center gap-1 text-[11px] text-gray-500 mt-1">
-            <Star size={12} className="text-amber-400 fill-amber-400" />
-            <span className="font-bold text-gray-800">{product.rating || '4.7'}</span>
-            <span className="text-gray-400">
-              ({product.reviewsCount
-                ? t('product.soldCount', { count: product.reviewsCount })
-                : t('product.soldDefault')})
-            </span>
-          </div>
+          {/* Ratings/sold counts hidden until confirmed. */}
         </div>
       </div>
     </div>
